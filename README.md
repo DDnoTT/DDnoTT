@@ -14,10 +14,12 @@
 - 旧版 `/fa` 好友好感度窗口保留为 `/fa old` 兼容入口
 - `Q 版悬浮窗` 现在是 `/fa` 主窗口：外圈空白透明、米色纸张风格，动态读取真实好友和好感度
 - 好友列表支持搜索、翻页、刷新，全部好友都能看；每页 5 位
-- 标题栏「提示」显示获取好感度方法；「设置」管理原生好友页叠加、好感度横幅、激活码
+- 标题栏「提示」显示获取好感度方法；「设置」管理原生好友页叠加、好感度横幅、磨砂玻璃、激活码
 - 右键好友可加入星星 / 圆形 / 三叶草收藏夹；点击「收藏夹图标」里的图标只查看该收藏夹，再点一次恢复全部
 - 支持右键编辑好感度（需激活码）和 519/998 抽奖；旧版 `/fa` 窗口保留 `/fa old` 兼容入口
 - 窗口可从上方标题区右侧、左侧、右侧和底部空白纸面拖动；改「Q 版窗口缩放」时松手后应用，避免抖动
+- 设置页可在纸面与磨砂玻璃背景之间切换，磨砂强度可调；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示
+- 动态文字使用高清字体；提示页按方式分组、摘要和缩进排版；今日获取与搜索/刷新/翻页控件放大
 - 支持 0–999 好感度、半颗心显示和五颗心显示，悬停可查看精确数值
 - 支持副本、私聊、增益、扇巴掌等游戏事件获取好感度；私聊发送和收到 `/tell` 均计入，支持跨服好友；每日获取上限按每个好友单独计算（每个好友 70/天）
 - 靠近获取：与好友角色距离 5 米内每 30 分钟 +1；离开 5 米范围超过 1 小时重置计时；计入每个好友每天 70 上限
@@ -48,10 +50,11 @@
 
 悬浮窗背景、左右两只小人、心形图标都在插件目录的 `assets/` 中：
 
-- `assets/chibi_bg.png`：窗口背景（外圈纸面已透明化；静态好友文字、心形、收藏夹图标已去掉）
+- `assets/chibi_bg.png`：纸面窗口背景（外圈纸面已透明化；静态好友文字、心形头像、收藏夹图标已去掉）
+- `assets/chibi_bg_glass.png`：磨砂玻璃版窗口背景（设置里启用磨砂玻璃时使用）
 - `assets/chibi_left.png` / `assets/chibi_right.png`：左右两只小人
 - `assets/heart_full.png` / `heart_half.png` / `heart_empty.png`：心形图标
-- `assets/fav_star.png` / `fav_circle.png` / `fav_clover.png`：收藏夹图标
+- `assets/fav_star.png` / `fav_circle.png` / `fav_clover.png`：统一风格的收藏夹线稿图标
 
 左右小人、位置和背景可以通过配置项替换，不需要重新编译插件：
 
@@ -60,6 +63,10 @@
 - `ChibiRightX` / `ChibiRightY` / `ChibiRightHeight`：右小人位置和高度
 - `ChibiBackgroundImagePath`：留空则使用默认背景
 - `ChibiWindowScale`：悬浮窗整体缩放（默认 `0.55`）
+- `ChibiFrostedGlass`：是否启用磨砂玻璃背景（默认关闭）
+- `ChibiFrostedBlur`：磨砂强度系数 `0–1`（默认 `0.7`）
+
+磨砂玻璃模式固定使用内置的 `assets/chibi_bg_glass.png`，不跟随 `ChibiBackgroundImagePath`。
 
 替换图片后可在游戏里执行 `/fa chibi reload`，或重新加载插件。
 
@@ -89,7 +96,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.10.1.0`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.10.2.0`。
 
 本仓库只发布编译产物，不包含源码。
 
