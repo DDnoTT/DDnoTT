@@ -47,7 +47,7 @@
 
 悬浮窗背景、左右两只小人、心形图标都在插件目录的 `assets/` 中：
 
-- `assets/chibi_bg.png`：窗口背景（外圈纸面已透明化；静态好友文字和心形已去掉）
+- `assets/chibi_bg.png`：窗口背景（外圈纸面已透明化；静态好友文字、心形、收藏夹图标已去掉）
 - `assets/chibi_left.png` / `assets/chibi_right.png`：左右两只小人
 - `assets/heart_full.png` / `heart_half.png` / `heart_empty.png`：心形图标
 - `assets/fav_star.png` / `fav_circle.png` / `fav_clover.png`：收藏夹图标
