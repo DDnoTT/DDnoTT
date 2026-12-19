@@ -1,0 +1,34 @@
+[
+  {
+    "Author": "D_DNO",
+    "Name": "gal-XIV",
+    "InternalName": "FriendAffinity",
+    "Description": "在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。保留 /fa 好友好感度独立窗口。支持 0–999 好感度、半颗心显示、每日获取上限与 519/998 判定；编辑功能需要作者激活码。",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "TestingDalamudApiLevel": 15,
+    "Tags": [
+      "social",
+      "friends",
+      "affinity",
+      "utility"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": true,
+    "LoadPriority": 0,
+    "IsTestingExclusive": false,
+    "IconUrl": "https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/icon.png",
+    "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
+    "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.3.0/gal-XIV-v0.8.3.0.zip",
+    "AssemblyVersion": "0.8.3.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.3.0/gal-XIV-v0.8.3.0.zip",
+    "DownloadCount": 0,
+    "Changelog": "首次发布：原生好友页好感度叠加、/fa 好友好感度独立窗口、0–999 好感度、半颗心显示、游戏事件获取与每日上限、作者激活码编辑。"
+  }
+]
