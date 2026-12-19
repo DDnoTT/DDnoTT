@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.6.0/gal-XIV-v0.11.6.0.zip",
-    "AssemblyVersion": "0.11.6.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.6.0/gal-XIV-v0.11.6.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.7.0/gal-XIV-v0.11.7.0.zip",
+    "AssemblyVersion": "0.11.7.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.7.0/gal-XIV-v0.11.7.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.11.6.0：好友列表悬停动效——鼠标移到好友行时行内文字、爱心、收藏徽章弹性放大并微微上浮，移开后平滑回弹到原大小。"
+    "Changelog": "v0.11.7.0：收藏夹星星/圆形/三叶草图标由亮红改为雾蓝，与信封线稿配色统一；选中收藏夹的圆环也换成浅雾蓝。"
   }
 ]
