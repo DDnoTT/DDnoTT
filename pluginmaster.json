@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.13.0/gal-XIV-v0.8.13.0.zip",
-    "AssemblyVersion": "0.8.13.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.13.0/gal-XIV-v0.8.13.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.14.0/gal-XIV-v0.8.14.0.zip",
+    "AssemblyVersion": "0.8.14.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.14.0/gal-XIV-v0.8.14.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.8.13.0：扇巴掌 1% +20 触发时的消息从 /yell 改为对目标好友的 /tell 私聊；自动私聊不额外计入私聊 +1。"
+    "Changelog": "v0.8.14.0：扇巴掌 1% +20 特殊奖励改为每个好友每天独立触发一次，自动私聊也按好友分别触发。"
   }
 ]
