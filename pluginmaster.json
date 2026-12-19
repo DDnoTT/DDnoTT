@@ -3,7 +3,7 @@
     "Author": "D_DNO",
     "Name": "gal-XIV",
     "InternalName": "FriendAffinity",
-    "Description": "在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。Q 版悬浮窗现在是 /fa 主窗口：好友列表支持搜索、翻页、刷新，标题栏提示页查看获取好感度方法，设置页管理原生好友页叠加/横幅/激活码；右键好友可加入星星/圆形/三叶草收藏夹，点击收藏夹图标仅查看该分组；支持右键编辑好感度和 519/998 抽奖，左右小人及背景图片可替换。旧版窗口保留 /fa old。支持 0–999 好感度、半颗心显示、每好友每日获取上限（私聊发送和收到均计入，支持跨服好友；与好友距离 5 米内每 30 分钟 +1，远离超过 1 小时重置）；游戏原生好感度变化横幅提示（可在 /fa 关闭）；519/998 需要在 /fa 中通过可视化抽奖突破；编辑功能需要作者激活码。",
+    "Description": "在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。Q 版悬浮窗现在是 /fa 主窗口：好友列表支持搜索、翻页、刷新，标题栏提示页查看获取好感度方法，设置页管理原生好友页叠加/横幅/磨砂玻璃/激活码；好友行左侧会按玩家显示所属收藏夹图标，未收藏则不显示；窗口背景可在纸面与磨砂玻璃之间切换，磨砂强度可调；右键好友可加入星星/圆形/三叶草收藏夹，点击收藏夹图标仅查看该分组；支持右键编辑好感度和 519/998 抽奖，左右小人及背景图片可替换。旧版窗口保留 /fa old。支持 0–999 好感度、半颗心显示、每好友每日获取上限（私聊发送和收到均计入，支持跨服好友；与好友距离 5 米内每 30 分钟 +1，远离超过 1 小时重置）；游戏原生好感度变化横幅提示（可在 /fa 关闭）；519/998 需要在 /fa 中通过可视化抽奖突破；编辑功能需要作者激活码。",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
     "TestingDalamudApiLevel": 15,
@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.1.0/gal-XIV-v0.10.1.0.zip",
-    "AssemblyVersion": "0.10.1.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.1.0/gal-XIV-v0.10.1.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.2.0/gal-XIV-v0.10.2.0.zip",
+    "AssemblyVersion": "0.10.2.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.2.0/gal-XIV-v0.10.2.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.10.1.0：左下角小人换回你指定的版本；窗口拖动限制在可见空白区域并改为平滑跟随；修复调整 Q 版窗口缩放时窗口抽搐（松手后应用）。"
+    "Changelog": "v0.10.2.0：设置页新增磨砂玻璃窗口背景开关与磨砂强度；收藏夹图标统一为珊瑚色线稿，三叶草重画；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示；动态文字改用高清字体，提示页文字分组重排，今日获取与底部搜索/刷新/翻页控件放大。"
   }
 ]
