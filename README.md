@@ -12,6 +12,7 @@
 
 - 在游戏原生好友页上叠加显示好友好感度
 - 保留 `/fa` 好友好感度独立窗口与好友好感度列表
+- 新增 `Q 版好友悬浮窗`：米色纸张风格，动态读取真实好友和好感度，左右两只小人图片独立可替换
 - 支持 0–999 好感度、半颗心显示和五颗心显示，悬停可查看精确数值
 - 支持副本、私聊、增益、扇巴掌等游戏事件获取好感度；私聊发送和收到 `/tell` 均计入，支持跨服好友；每日获取上限按每个好友单独计算（每个好友 70/天）
 - 靠近获取：与好友角色距离 5 米内每 30 分钟 +1；离开 5 米范围超过 1 小时重置计时；计入每个好友每天 70 上限
@@ -33,6 +34,27 @@
 |------|------|
 | `/fa` | 打开或关闭好友好感度窗口 |
 | `/fa native` | 开关原生好友页好感度叠加 |
+| `/fa chibi` | 打开或关闭 Q 版好友悬浮窗 |
+| `/fa chibi on` / `/fa chibi off` | 开启 / 关闭 Q 版好友悬浮窗 |
+| `/fa chibi reload` | 重新加载悬浮窗使用的图片资源 |
+
+## Q 版悬浮窗图片接口
+
+悬浮窗背景、左右两只小人、心形图标都在插件目录的 `assets/` 中：
+
+- `assets/chibi_bg.png`：窗口背景（已去掉静态好友文字和心形）
+- `assets/chibi_left.png` / `assets/chibi_right.png`：左右两只小人
+- `assets/heart_full.png` / `heart_half.png` / `heart_empty.png`：心形图标
+
+左右小人、位置和背景可以通过配置项替换，不需要重新编译插件：
+
+- `ChibiLeftImagePath` / `ChibiRightImagePath`：留空则使用 `assets/` 默认图片
+- `ChibiLeftX` / `ChibiLeftY` / `ChibiLeftHeight`：左小人位置和高度（1600×1280 设计稿坐标）
+- `ChibiRightX` / `ChibiRightY` / `ChibiRightHeight`：右小人位置和高度
+- `ChibiBackgroundImagePath`：留空则使用默认背景
+- `ChibiWindowScale`：悬浮窗整体缩放（默认 `0.55`）
+
+替换图片后可在游戏里执行 `/fa chibi reload`，或重新加载插件。
 
 ## 安装
 
@@ -60,7 +82,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.8.14.0`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.9.0.0`。
 
 本仓库只发布编译产物，不包含源码。
 
