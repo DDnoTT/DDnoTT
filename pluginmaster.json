@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.0.0/gal-XIV-v0.10.0.0.zip",
-    "AssemblyVersion": "0.10.0.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.0.0/gal-XIV-v0.10.0.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.1.0/gal-XIV-v0.10.1.0.zip",
+    "AssemblyVersion": "0.10.1.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.1.0/gal-XIV-v0.10.1.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.10.0.0：Q 版悬浮窗成为 /fa 主窗口。提示页显示获取好感度方法；设置页包含原生好友页叠加、横幅和激活码；好友列表支持搜索、翻页、刷新；右键好友加入星星/圆形/三叶草收藏夹，点击图标只查看该收藏夹；支持右键编辑好感度和 519/998 抽奖；外圈纸面空白已去掉。旧版窗口保留 /fa old。"
+    "Changelog": "v0.10.1.0：左下角小人换回你指定的版本；窗口拖动限制在可见空白区域并改为平滑跟随；修复调整 Q 版窗口缩放时窗口抽搐（松手后应用）。"
   }
 ]
