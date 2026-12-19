@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.1/gal-XIV-v0.11.10.1.zip",
-    "AssemblyVersion": "0.11.10.1",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.1/gal-XIV-v0.11.10.1.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.2/gal-XIV-v0.11.10.2.zip",
+    "AssemblyVersion": "0.11.10.2",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.2/gal-XIV-v0.11.10.2.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.11.10.1：去掉磨砂玻璃下「好友」「好感度」字外圈的白色描边，只保留字本身的青灰色；底部角线保持 v0.11.10.0 的清理结果。"
+    "Changelog": "v0.11.10.2：把底部分页/信封附近的纯白块染成与其余纸张一致的浅粉米色；纸面和磨砂底图同步，好友行前的浅粉色卡片底色保持不变。"
   }
 ]
