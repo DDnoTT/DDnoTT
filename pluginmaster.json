@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.9.0/gal-XIV-v0.8.9.0.zip",
-    "AssemblyVersion": "0.8.9.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.9.0/gal-XIV-v0.8.9.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.10.0/gal-XIV-v0.8.10.0.zip",
+    "AssemblyVersion": "0.8.10.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.10.0/gal-XIV-v0.8.10.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.8.9.0：修复跨服好友私聊匹配，发送者显示为“角色名+服务器名”时也能正确计入；日志增加好友匹配失败对照。"
+    "Changelog": "v0.8.10.0：好感度横幅改用 ImGui 前景绘制，避免被其他窗口遮挡；增加横幅队列/绘制日志。"
   }
 ]
