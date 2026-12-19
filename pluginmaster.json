@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.3.0/gal-XIV-v0.10.3.0.zip",
-    "AssemblyVersion": "0.10.3.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.3.0/gal-XIV-v0.10.3.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.4.0/gal-XIV-v0.10.4.0.zip",
+    "AssemblyVersion": "0.10.4.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.10.4.0/gal-XIV-v0.10.4.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.10.3.0：修复设置/提示页字体过小（子窗口重复缩放）；磨砂玻璃更透明，玻璃底色和强度可调，补齐标题下方、列表底部阴影与关闭按钮的磨砂；新增原版/新小人切换，图一护目镜小人可倒挂或正立。"
+    "Changelog": "v0.10.4.0：新图左右小人都按旧版高度显示，不再缩小左边小人；开关文案改为「右侧护目镜小人倒挂」。"
   }
 ]
