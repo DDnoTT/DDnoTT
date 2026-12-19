@@ -19,7 +19,7 @@
 - 右键好友可加入星星 / 圆形 / 三叶草收藏夹；点击「收藏夹图标」里的图标只查看该收藏夹，再点一次恢复全部
 - 支持右键编辑好感度（需激活码）和 519/998 抽奖；旧版 `/fa` 窗口保留 `/fa old` 兼容入口
 - 窗口可从上方标题区右侧、左侧、右侧和底部空白纸面拖动；改「Q 版窗口缩放」时松手后应用，避免抖动
-- 老板模式可在纸面与磨砂玻璃背景之间切换，磨砂强度与玻璃底色可调；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示
+- 新版和老板模式都可在纸面与磨砂玻璃背景之间切换，磨砂强度与玻璃底色可调；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示
 - 设置页可切换原版 / 新图两套左右小人；新图右侧护目镜小人可切换倒挂或正立，两套小人高度一致
 - 动态文字使用高清字体；提示页按方式分组、摘要和缩进排版；今日获取与搜索/刷新/翻页控件放大
 - 支持 0–999 好感度、半颗心显示和五颗心显示，悬停可查看精确数值
@@ -56,6 +56,7 @@
 - `assets/chibi_bg.png`：纸面窗口背景（外圈纸面已透明化；静态好友文字、心形头像、收藏夹图标已去掉）
 - `assets/chibi_bg_glass.png`：磨砂玻璃版窗口背景（设置里启用磨砂玻璃时使用）
 - `assets/chibi_bg_new.png`：新版悬浮窗的新图背景（新小人、信封和手绘背景；外圈已透明化）
+- `assets/chibi_bg_new_glass.png`：新版悬浮窗的磨砂玻璃版背景
 - `assets/chibi_fav_plate.png`：新版右下角信封里的收藏夹按钮底板
 - `assets/chibi_left.png` / `assets/chibi_right.png`：左右两只小人
 - `assets/chibi_left_alt.png` / `assets/chibi_right_alt.png`：新图小人（图二睡猫 / 图一护目镜猫，右侧护目镜小人默认倒挂）
@@ -79,9 +80,9 @@
 - `ChibiAltLeftX` / `ChibiAltLeftY` / `ChibiAltLeftHeight`：新图左小人位置和高度
 - `ChibiAltRightX` / `ChibiAltRightY` / `ChibiAltRightHeight`：新图右小人位置和高度
 
-磨砂玻璃模式固定使用内置的 `assets/chibi_bg_glass.png`，不跟随 `ChibiBackgroundImagePath`。
+磨砂玻璃模式固定使用内置的 `assets/chibi_bg_glass.png`（老板）或 `assets/chibi_bg_new_glass.png`（新版），不跟随 `ChibiBackgroundImagePath`。
 
-新版悬浮窗固定使用 `assets/chibi_bg_new.png`，磨砂玻璃、新旧小人和位置设置只对老板生效；提示页和设置页内容不变。
+新版悬浮窗固定使用 `assets/chibi_bg_new.png`；新旧小人和位置设置只对老板生效；提示页和设置页内容不变。
 
 新图左小人较宽，按旧版高度显示时左侧超出画面的部分会被裁掉，以免挡住好友列表；需要调整位置可修改 `ChibiAltLeft*`。
 
@@ -113,7 +114,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.11.2.3`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.11.3.0`。
 
 本仓库只发布编译产物，不包含源码。
 
