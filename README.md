@@ -22,6 +22,7 @@
 - 新版和老板模式都可在纸面与磨砂玻璃背景之间切换，磨砂强度与玻璃底色可调；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示
 - 新版使用新扣图透明外轮廓；磨砂玻璃下小信封和右下角大信封同样呈玻璃质感；提示/设置标题使用思源宋体 SemiBold
 - 磨砂玻璃开关有平滑渐隐渐显过渡；鼠标移入磨砂窗口或启用磨砂时，一道淡淡的霜白流光会扫过玻璃
+- 磨砂玻璃模式下点击信封，打开折页动画也使用半透明磨砂玻璃填充；打开时切换到无信封底图，避免背后旧信封重影
 - 磨砂玻璃下「好友」「好感度」标题保持实心青灰字色，不显示白色外描边；标题下方、右侧和底部三处残留浅线已融入玻璃
 - 底部分页和右下信封附近的纸张底色与其余纸张一致，不再出现突兀的纯白块
 - 鼠标悬停好友行时，行内文字、爱心和收藏徽章会弹性放大一点点并微微上浮，移开后回弹到原大小
@@ -65,6 +66,7 @@
 - `assets/chibi_bg_glass.png`：磨砂玻璃版窗口背景（设置里启用磨砂玻璃时使用）
 - `assets/chibi_bg_new.png`：新版悬浮窗的新图背景（新小人、信封和手绘背景；外圈已透明化）
 - `assets/chibi_bg_new_glass.png`：新版悬浮窗的磨砂玻璃版背景（信封区域同样为磨砂玻璃）
+- `assets/chibi_bg_new_glass_open.png`：新版磨砂玻璃信封打开时使用的无信封背景（供折页动画使用）
 - `assets/chibi_fav_plate.png`：新版右下角信封里的收藏夹按钮底板
 - `assets/chibi_left.png` / `assets/chibi_right.png`：左右两只小人
 - `assets/chibi_left_alt.png` / `assets/chibi_right_alt.png`：新图小人（图二睡猫 / 图一护目镜猫，右侧护目镜小人默认倒挂）
@@ -88,7 +90,7 @@
 - `ChibiAltLeftX` / `ChibiAltLeftY` / `ChibiAltLeftHeight`：新图左小人位置和高度
 - `ChibiAltRightX` / `ChibiAltRightY` / `ChibiAltRightHeight`：新图右小人位置和高度
 
-磨砂玻璃模式固定使用内置的 `assets/chibi_bg_glass.png`（老板）或 `assets/chibi_bg_new_glass.png`（新版），不跟随 `ChibiBackgroundImagePath`。
+磨砂玻璃模式固定使用内置的 `assets/chibi_bg_glass.png`（老板）或 `assets/chibi_bg_new_glass.png`（新版；信封打开时用 `chibi_bg_new_glass_open.png`），不跟随 `ChibiBackgroundImagePath`。
 
 新版悬浮窗固定使用 `assets/chibi_bg_new.png`；新旧小人和位置设置只对老板生效；提示页和设置页内容不变。
 
@@ -122,7 +124,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.11.10.5`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.11.11.0`。
 
 本仓库只发布编译产物，不包含源码。
 
