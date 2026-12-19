@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.2.2/gal-XIV-v0.11.2.2.zip",
-    "AssemblyVersion": "0.11.2.2",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.2.2/gal-XIV-v0.11.2.2.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.2.3/gal-XIV-v0.11.2.3.zip",
+    "AssemblyVersion": "0.11.2.3",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.2.3/gal-XIV-v0.11.2.3.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.11.2.2：右下角信封内的星星/圆形/三叶草收藏夹按钮改为与信封上沿（红线方向）平行对齐。"
+    "Changelog": "v0.11.2.3：新版底图改用用户提供的透明外轮廓（保留信封内部白色；不带静态好友列表/搜索/按钮）；折叠动画和收藏夹按钮对齐保持。"
   }
 ]
