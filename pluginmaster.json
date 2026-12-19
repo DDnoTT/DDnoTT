@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.3.0/gal-XIV-v0.11.3.0.zip",
-    "AssemblyVersion": "0.11.3.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.3.0/gal-XIV-v0.11.3.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.4.0/gal-XIV-v0.11.4.0.zip",
+    "AssemblyVersion": "0.11.4.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.4.0/gal-XIV-v0.11.4.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.11.3.0：新版悬浮窗支持磨砂玻璃；磨砂强度、玻璃底色设置对老板和新版都生效；新版磨砂底图使用用户提供的透明外轮廓。"
+    "Changelog": "v0.11.4.0：新版底图改用新扣图；磨砂玻璃下左右小信封和右下大信封也呈玻璃质感；提示/设置标题改用思源宋体 SemiBold。"
   }
 ]
