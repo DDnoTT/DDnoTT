@@ -18,6 +18,7 @@
 - `/fa` 内提供专门的 **获取好感度方法** 分类，悬停心数可查看该好友今日获取进度
 - 到达 519 / 998 时，在 `/fa` 的 **抽奖（519/998）** 分类中点击抽奖，会弹出可见的抽奖动画和结果：519 为 50%，998 为 20%
 - 获得或减少好感度时，通过游戏原生横幅提示显示「与 xxx 的好感度 +N / -N」，可在 `/fa` 中关闭
+- 扇巴掌 1% 触发 +20 时，会改为向对方发送私聊「是不是想要了」；这条自动私聊不额外计入私聊 +1
 - 手动编辑好感度需要作者激活码
 
 ## 仓库插件列表
@@ -59,7 +60,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.8.12.0`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.8.13.0`。
 
 本仓库只发布编译产物，不包含源码。
 
