@@ -12,13 +12,14 @@
 
 - 在游戏原生好友页上叠加显示好友好感度
 - 旧版 `/fa` 好友好感度窗口保留为 `/fa old` 兼容入口
-- `Q 版悬浮窗` 现在是 `/fa` 主窗口：外圈空白透明、米色纸张风格，动态读取真实好友和好感度
+- `Q 版悬浮窗` 现在是 `/fa` 主窗口：外圈空白透明，动态读取真实好友和好感度；默认使用新版新图底图，好友列表叠在最上层，设置页或 `/fa chibi old` 可切回老板（原版米色纸张背景）
+- 新版右下角「可打开」信封按钮里放星星 / 圆形 / 三叶草收藏夹图标；提示、设置页面保持原样
 - 好友列表支持搜索、翻页、刷新，全部好友都能看；每页 5 位
 - 标题栏「提示」显示获取好感度方法；「设置」管理原生好友页叠加、好感度横幅、磨砂玻璃、激活码
 - 右键好友可加入星星 / 圆形 / 三叶草收藏夹；点击「收藏夹图标」里的图标只查看该收藏夹，再点一次恢复全部
 - 支持右键编辑好感度（需激活码）和 519/998 抽奖；旧版 `/fa` 窗口保留 `/fa old` 兼容入口
 - 窗口可从上方标题区右侧、左侧、右侧和底部空白纸面拖动；改「Q 版窗口缩放」时松手后应用，避免抖动
-- 设置页可在纸面与磨砂玻璃背景之间切换，磨砂强度与玻璃底色可调；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示
+- 老板模式可在纸面与磨砂玻璃背景之间切换，磨砂强度与玻璃底色可调；好友行左侧只显示该玩家的收藏夹图标，未收藏则不显示
 - 设置页可切换原版 / 新图两套左右小人；新图右侧护目镜小人可切换倒挂或正立，两套小人高度一致
 - 动态文字使用高清字体；提示页按方式分组、摘要和缩进排版；今日获取与搜索/刷新/翻页控件放大
 - 支持 0–999 好感度、半颗心显示和五颗心显示，悬停可查看精确数值
@@ -44,6 +45,7 @@
 | `/fa native` | 开关原生好友页好感度叠加 |
 | `/fa chibi` | 打开或关闭 Q 版好友悬浮窗 |
 | `/fa chibi on` / `/fa chibi off` | 开启 / 关闭 Q 版好友悬浮窗 |
+| `/fa chibi new` / `/fa chibi old` | 切换新版新图悬窗 / 老板（原版 Q 版背景）；`boss` / `classic` 也可作为老板别名 |
 | `/fa chibi reload` | 重新加载悬浮窗使用的图片资源 |
 | `/fa old` | 打开旧版 /fa 窗口（兼容入口） |
 
@@ -53,6 +55,8 @@
 
 - `assets/chibi_bg.png`：纸面窗口背景（外圈纸面已透明化；静态好友文字、心形头像、收藏夹图标已去掉）
 - `assets/chibi_bg_glass.png`：磨砂玻璃版窗口背景（设置里启用磨砂玻璃时使用）
+- `assets/chibi_bg_new.png`：新版悬浮窗的新图背景（新小人、信封和手绘背景；外圈已透明化）
+- `assets/chibi_fav_plate.png`：新版右下角信封里的收藏夹按钮底板
 - `assets/chibi_left.png` / `assets/chibi_right.png`：左右两只小人
 - `assets/chibi_left_alt.png` / `assets/chibi_right_alt.png`：新图小人（图二睡猫 / 图一护目镜猫，右侧护目镜小人默认倒挂）
 - `assets/chibi_right_alt_upright.png`：图一正立版本
@@ -65,6 +69,7 @@
 - `ChibiLeftX` / `ChibiLeftY` / `ChibiLeftHeight`：左小人位置和高度（1600×1280 设计稿坐标）
 - `ChibiRightX` / `ChibiRightY` / `ChibiRightHeight`：右小人位置和高度
 - `ChibiBackgroundImagePath`：留空则使用默认背景
+- `ChibiUseNewLayout`：是否使用新版悬浮窗（默认开启）；关闭回到老板背景
 - `ChibiWindowScale`：悬浮窗整体缩放（默认 `0.55`）
 - `ChibiFrostedGlass`：是否启用磨砂玻璃背景（默认关闭）
 - `ChibiFrostedBlur`：磨砂强度系数 `0–1`（默认 `0.7`）
@@ -75,6 +80,8 @@
 - `ChibiAltRightX` / `ChibiAltRightY` / `ChibiAltRightHeight`：新图右小人位置和高度
 
 磨砂玻璃模式固定使用内置的 `assets/chibi_bg_glass.png`，不跟随 `ChibiBackgroundImagePath`。
+
+新版悬浮窗固定使用 `assets/chibi_bg_new.png`，磨砂玻璃、新旧小人和位置设置只对老板生效；提示页和设置页内容不变。
 
 新图左小人较宽，按旧版高度显示时左侧超出画面的部分会被裁掉，以免挡住好友列表；需要调整位置可修改 `ChibiAltLeft*`。
 
@@ -106,7 +113,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.10.4.0`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.11.0.0`。
 
 本仓库只发布编译产物，不包含源码。
 
