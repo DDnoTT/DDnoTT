@@ -13,7 +13,8 @@
 - 在游戏原生好友页上叠加显示好友好感度
 - 保留 `/fa` 好友好感度独立窗口与好友好感度列表
 - 支持 0–999 好感度、半颗心显示和五颗心显示，悬停可查看精确数值
-- 支持副本、私聊、增益、扇巴掌等游戏事件获取好感度，并受每日获取上限约束
+- 支持副本、私聊、增益、扇巴掌等游戏事件获取好感度；每日获取上限按每个好友单独计算（每个好友 70/天）
+- `/fa` 内提供专门的 **获取好感度方法** 分类，悬停心数可查看该好友今日获取进度
 - 手动编辑好感度需要作者激活码
 
 ## 仓库插件列表
@@ -55,7 +56,7 @@ https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
 
 ## 发布
 
-插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.8.3.0`。
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.8.4.0`。
 
 本仓库只发布编译产物，不包含源码。
 
