@@ -3,7 +3,7 @@
     "Author": "D_DNO",
     "Name": "gal-XIV",
     "InternalName": "FriendAffinity",
-    "Description": "在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。保留 /fa 好友好感度独立窗口。支持 0–999 好感度、半颗心显示、每好友每日获取上限（私聊发送和收到均计入，支持跨服好友）；游戏原生好感度变化横幅提示（可在 /fa 关闭）；519/998 需要在 /fa 中通过可视化抽奖突破；编辑功能需要作者激活码。",
+    "Description": "在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。保留 /fa 好友好感度独立窗口。支持 0–999 好感度、半颗心显示、每好友每日获取上限（私聊发送和收到均计入，支持跨服好友；与好友距离 5 米内每 30 分钟 +1，远离超过 1 小时重置）；游戏原生好感度变化横幅提示（可在 /fa 关闭）；519/998 需要在 /fa 中通过可视化抽奖突破；编辑功能需要作者激活码。",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
     "TestingDalamudApiLevel": 15,
@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.11.0/gal-XIV-v0.8.11.0.zip",
-    "AssemblyVersion": "0.8.11.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.11.0/gal-XIV-v0.8.11.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.12.0/gal-XIV-v0.8.12.0.zip",
+    "AssemblyVersion": "0.8.12.0",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.8.12.0/gal-XIV-v0.8.12.0.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.8.11.0：好感度变化提示改用游戏原生 Toast 横幅（IToastGui），不再依赖自绘 ImGui 横幅。"
+    "Changelog": "v0.8.12.0：新增靠近获取方式：与好友角色距离 5 米内每 30 分钟 +1，离开超过 1 小时重置计时，计入每好友每天 70 上限。"
   }
 ]
