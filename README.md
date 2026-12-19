@@ -1,2 +1,64 @@
 # gal-XIVRepo
-在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。保留 /fa 好友好感度独立窗口。
+
+由 D_DNO 个人维护的 Dalamud 插件仓库（仅发布编译产物，不含源码）。
+
+插件名：**gal-XIV**。
+
+在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示。
+
+<img src="images/icon.png" width="160" alt="gal-XIV">
+
+## 主要功能
+
+- 在游戏原生好友页上叠加显示好友好感度
+- 保留 `/fa` 好友好感度独立窗口与好友好感度列表
+- 支持 0–999 好感度、半颗心显示和五颗心显示，悬停可查看精确数值
+- 支持副本、私聊、增益、扇巴掌等游戏事件获取好感度，并受每日获取上限约束
+- 手动编辑好感度需要作者激活码
+
+## 仓库插件列表
+
+| 名称 | 作者 | 游戏版本 | 描述 | 备注 |
+|------|------|----------|------|------|
+| gal-XIV | D_DNO | 7.5 | 在好友名单中显示我对好友的好感度，并在游戏原生好友页上叠加显示 | 保留下面 /fa 好友好感度独立窗口 |
+
+## 命令
+
+| 命令 | 功能 |
+|------|------|
+| `/fa` | 打开或关闭好友好感度窗口 |
+| `/fa native` | 开关原生好友页好感度叠加 |
+
+## 安装
+
+1. 游戏内输入 `/xlsettings`
+2. 切到 **实验性（Experimental）** 标签页
+3. 在 **自定义插件仓库（Custom Plugin Repositories）** 中填入下面的插件源地址并点 `+`
+4. 打开 `/xlplugins`，搜索 **gal-XIV** 安装
+
+插件源：
+
+```text
+https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/pluginmaster.json
+```
+
+备用（jsDelivr）：
+
+```text
+https://cdn.jsdelivr.net/gh/DDnoTT/gal-XIVRepo@main/pluginmaster.json
+```
+
+## 链接
+
+- GitHub：<https://github.com/DDnoTT/gal-XIVRepo>
+- 插件列表：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/pluginmaster.json>
+
+## 发布
+
+插件包放在 [Releases](https://github.com/DDnoTT/gal-XIVRepo/releases) 中，版本 `v0.8.3.0`。
+
+本仓库只发布编译产物，不包含源码。
+
+## 免责声明
+
+本插件为第三方插件，使用风险自担。/fa 命令和好友好感度窗口保留为插件内置功能。
