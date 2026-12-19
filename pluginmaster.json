@@ -25,10 +25,10 @@
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
     "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.3/gal-XIV-v0.11.10.3.zip",
-    "AssemblyVersion": "0.11.10.3",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.3/gal-XIV-v0.11.10.3.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.4/gal-XIV-v0.11.10.4.zip",
+    "AssemblyVersion": "0.11.10.4",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.10.4/gal-XIV-v0.11.10.4.zip",
     "DownloadCount": 0,
-    "Changelog": "v0.11.10.3：好友 ID 前收藏徽章的粉色圆底改为和右下收藏夹底板一致的半透明奶油色，去掉圆底描边，三色图标更统一。"
+    "Changelog": "v0.11.10.4：好友 ID 前收藏徽章圆底改为按分组着色——星星黄、圆形红、三叶草绿；两个分组用双色拼接圆底，三个分组用三色分栏。"
   }
 ]
