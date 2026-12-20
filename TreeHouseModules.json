@@ -1,0 +1,21 @@
+{
+    "SchemaVersion":  1,
+    "Modules":  [
+                    {
+                        "InternalName":  "FriendAffinityOmni",
+                        "Author":  "DDnoTT",
+                        "RepositoryURL":  "https://github.com/DDnoTT/gal-XIVRepo",
+                        "Version":  "1.0.0",
+                        "ApiVersion":  1,
+                        "MinimumOmniVersion":  "1.1.8.2",
+                        "File":  "Modules/FriendAffinityOmni.dll",
+                        "Sha256":  "E6CD182E65F974AA6D1BAC42E52708A05E922A15A4E106CE222DF780A34742DA",
+                        "Localization":  {
+                                             "Source":  {
+                                                            "Title":  "好友好感度",
+                                                            "Description":  "好友好感度 Q 版悬浮窗、原生好友页叠加、成长结算与收藏夹。"
+                                                        }
+                                         }
+                    }
+                ]
+}

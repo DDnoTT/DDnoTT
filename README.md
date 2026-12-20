@@ -98,6 +98,24 @@
 
 替换图片后可在游戏里执行 `/fa chibi reload`，或重新加载插件。
 
+## Omni 在线模块（预览）
+
+本仓库根目录也提供 `TreeHouseModules.json`，可作为 Omni 在线模块仓库。当前模块版本 `1.0.0`，完整移植 gal-XIV v0.11.11.0 的 Q 版悬浮窗、原生好友页叠加、成长结算、收藏夹和设置。
+
+### 安装与启用
+
+1. 在 Omni 的「插件设置 → 在线模块」中加入本仓库地址：`https://github.com/DDnoTT/gal-XIVRepo`
+2. 刷新在线模块列表，安装模块 **好友好感度**（`FriendAffinityOmni`）。
+3. 首次安装后该模块默认关闭，进入 Omni 的「树树妙妙屋 → 在线」手动启用。
+4. 启用后可用 `/omni FriendAffinityOmni toggle` 或原来的 `/fa` 开关 Q 版悬浮窗；在 Omni 的模块设置里也能打开悬浮窗和好友好感度设置页。
+
+### 注意
+
+- 要使用 Omni 版，请先停用或卸载原版 gal-XIV 插件，避免 `/fa` 命令和 `FriendAffinity.*` IPC 重名。
+- 模块首次启动会把原版本地配置复制到 Omni 版自己的配置目录，之后两者各自独立；原配置不会被修改。
+- 模块只在本机读写配置和 IPC。**暂不包含跨玩家同步，也不发起任何网络请求**；`FriendAffinity.GetAffinity`、`FriendAffinity.GainAffinity`、`FriendAffinity.GainAffinityFor` 这三个本地接口保持可用。图片资源已内嵌在模块 DLL 中，首次启动释放到 Omni 的配置目录。
+- 最低 Omni 版本 `1.1.8.2`；本次在 Omni `1.2.2.6` / Dalamud API 15 的环境中编译。
+
 ## 安装
 
 1. 游戏内输入 `/xlsettings`
