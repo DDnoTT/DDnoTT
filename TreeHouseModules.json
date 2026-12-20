@@ -5,11 +5,11 @@
                         "InternalName":  "FriendAffinityOmni",
                         "Author":  "DDnoTT",
                         "RepositoryURL":  "https://github.com/DDnoTT/gal-XIVRepo",
-                        "Version":  "1.0.0",
+                        "Version":  "1.0.1",
                         "ApiVersion":  1,
                         "MinimumOmniVersion":  "1.1.8.2",
                         "File":  "Modules/FriendAffinityOmni.dll",
-                        "Sha256":  "C47B7DA05D2E6771EE832A7BB4EA871E1C42DB44227F35E39125CBE2B84A14E2",
+                        "Sha256":  "90796F76E000D7411B754D9593E0AA3EEC26A23F8FAA5ECC1C231F3CC334C260",
                         "Localization":  {
                                              "Source":  {
                                                             "Title":  "好友好感度",
