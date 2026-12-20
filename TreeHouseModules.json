@@ -9,7 +9,7 @@
                         "ApiVersion":  1,
                         "MinimumOmniVersion":  "1.1.8.2",
                         "File":  "Modules/FriendAffinityOmni.dll",
-                        "Sha256":  "E6CD182E65F974AA6D1BAC42E52708A05E922A15A4E106CE222DF780A34742DA",
+                        "Sha256":  "C47B7DA05D2E6771EE832A7BB4EA871E1C42DB44227F35E39125CBE2B84A14E2",
                         "Localization":  {
                                              "Source":  {
                                                             "Title":  "好友好感度",
