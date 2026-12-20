@@ -2,7 +2,7 @@
 
 **FriendAffinityOmni** — gal-XIV 好友好感度的 **Omni Toolbox 在线模块**。
 
-> 项目已完整迁移到 Omni 在线模块，**不再维护或发布独立 Dalamud 插件**。  
+> 项目已完整迁移到 Omni 在线模块，**本模块会继续维护和更新**；不再发布独立 Dalamud 插件。  
 > 如果你还装有原版 gal-XIV 独立插件，请先停用或卸载，再启用本模块。
 
 <img src="images/icon.png" width="160" alt="gal-XIV">
