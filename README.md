@@ -9,7 +9,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/gal-XIVRepo>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.6`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.7`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.2.6` / Dalamud API 15 编译
 
 ## 安装
