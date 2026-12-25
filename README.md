@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/gal-XIVRepo>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.4`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.5`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -32,9 +32,10 @@
 
 ## 刷新无敌（RefreshInvuln）
 
-Omni 在线模块「刷新无敌」，版本 `1.1.4`。专注 Boss 机制触发的自动无敌与排序传送刷新流程。
+Omni 在线模块「刷新无敌」，版本 `1.1.5`。专注 Boss 机制触发的自动无敌与排序传送刷新流程。
 
 - 坦克在选中的 Boss 读条或小机制触发时自动释放本职业无敌（骑士/战士/暗黑骑士/绝枪战士）
+- 触发时若无敌动作暂时因动作锁定/时序无法发动，会每 100ms 重试，最多 2 秒
 - 本轮实际释放过无敌的坦克参与刷新，按攻击1-4目标标记顺序依次进行
 - 轮到自己时直接传送到 **Boss 60m 外**（不寻路）；死亡后自动按返回并确认弹窗，复活后传回 Boss 脚下
 - 死亡后优先使用游戏实际返回动作 `Action 6`（自动回退到 `GeneralAction 8`），兼容 `Unconscious` 状态下直接调用失败的问题
