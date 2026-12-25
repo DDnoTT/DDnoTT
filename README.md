@@ -7,13 +7,13 @@
 ## 订阅地址
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
-- 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.gal-XIV.json>
+- 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
 - 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.0.4`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
 
-1. 在 Omni 的「插件设置 → 在线模块」中加入仓库主页：`https://github.com/DDnoTT/DDnoTT`，或直接填写模块清单链接：`https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.gal-XIV.json`
+1. 在 Omni 的「插件设置 → 在线模块」中加入仓库主页：`https://github.com/DDnoTT/DDnoTT`，或直接填写模块清单链接：`https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json`
 2. 刷新在线模块列表，安装需要的模块：**好友好感度**（`FriendAffinityOmni`）、**刷新无敌**（`RefreshInvuln`）或 **4人本掉落助手**（`DungeonLootFarm`）。
 3. 首次安装后模块默认关闭，请到 Omni 的「树树妙妙屋 → 在线」手动启用。
 4. 启用后可用 `/omni FriendAffinityOmni toggle` 或 `/fa` 打开 Q 版悬浮窗；在 Omni 的模块设置里也能打开悬浮窗和好友好感度设置页。
@@ -118,14 +118,14 @@ Omni 在线模块「4人本掉落助手」，版本 `1.0.4`，先覆盖 **80–1
 
 ## 说明
 
-- 本仓库现在作为 Omni 在线模块仓库使用，模块清单在仓库根目录的 `OmniToolbox.gal-XIV.json`；`TreeHouseModules.json` 是同内容的兼容副本，供仓库主页订阅使用。
+- 本仓库现在作为 Omni 在线模块仓库使用，模块清单在仓库根目录的 `OmniToolbox.DDnoTT.json`；`TreeHouseModules.json` 是同内容的兼容副本，供仓库主页订阅使用。旧文件 `OmniToolbox.gal-XIV.json` 保留作兼容。
 - 旧的独立插件仓库列表 `pluginmaster.json` 和旧 Release 不再作为安装入口，请改用上面的 Omni 在线模块。
 - 使用前请先备份自己的配置；如加载失败，请把 Omni 日志里的模块报错发出来。
 
 ## 链接
 
 - GitHub：<https://github.com/DDnoTT/DDnoTT>
-- Omni 模块清单：<https://github.com/DDnoTT/DDnoTT/blob/main/OmniToolbox.gal-XIV.json>
+- Omni 模块清单：<https://github.com/DDnoTT/DDnoTT/blob/main/OmniToolbox.DDnoTT.json>
 - 模块文件：<https://github.com/DDnoTT/DDnoTT/blob/main/Modules/FriendAffinityOmni.dll>
 
 ## 免责声明

@@ -1,0 +1,53 @@
+{
+  "SchemaVersion": 1,
+  "Modules": [
+    {
+      "InternalName": "FriendAffinityOmni",
+      "Author": "DDnoTT",
+      "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
+      "Version": "1.0.8",
+      "ApiVersion": 1,
+      "MinimumOmniVersion": "1.1.8.2",
+      "File": "Modules/FriendAffinityOmni.dll",
+      "Sha256": "60F7CEC86EC4AC920EFAEB7DF67A375E7A7F46B381B76DF19D06D911E1CFA084",
+      "Localization": {
+        "Source": {
+          "Title": "好友好感度",
+          "Description": "好友好感度 Q 版悬浮窗、原生好友页叠加、成长结算与收藏夹。"
+        }
+      }
+    },
+    {
+      "InternalName": "RefreshInvuln",
+      "Author": "DDnoTT",
+      "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
+      "Version": "1.1.11",
+      "ApiVersion": 1,
+      "MinimumOmniVersion": "1.1.8.2",
+      "File": "Modules/RefreshInvuln.dll",
+      "Sha256": "86C39BD55CF0285A09803F3C0E0E1774C0A9589932A1A50676FEF88FE2F4F79E",
+      "Localization": {
+        "Source": {
+          "Title": "刷新无敌",
+          "Description": "机制触发自动无敌、按攻击1-4标记顺序传送到 Boss 房外，死亡后自动返回并传回 Boss 脚下。已内置当前高难 4 人本与 70–100 级 4 人本的 129 个 Boss / 928 个触发点完整预设，每个 Boss 标有推荐触发点。"
+        }
+      }
+    },
+    {
+      "InternalName": "DungeonLootFarm",
+      "Author": "DDnoTT",
+      "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
+      "Version": "1.0.4",
+      "ApiVersion": 1,
+      "MinimumOmniVersion": "1.1.8.2",
+      "File": "Modules/DungeonLootFarm.dll",
+      "Sha256": "0300C17E318DB205A2A7E06E318B85777E622A3306E983A407B9F48BAF626047",
+      "Localization": {
+        "Source": {
+          "Title": "4人本掉落助手",
+          "Description": "80–100 级 4 人本掉落映射与定向刷本：图标展示掉落、已拥有状态、多个目标优先级、自动解限排队、宝箱优先传送、直接传送小怪、无怪时试传 MobSpawn 刷新点、战斗中交由 BossModReborn 自动移动、自动 Roll 点和自动退本。"
+        }
+      }
+    }
+  ]
+}
