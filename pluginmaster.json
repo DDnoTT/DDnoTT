@@ -21,13 +21,13 @@
     "CanUnloadAsync": true,
     "LoadPriority": 0,
     "IsTestingExclusive": false,
-    "IconUrl": "https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/icon.png",
+    "IconUrl": "https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/icon.png",
     "Punchline": "在好友名单和原生好友页显示我对好友的好感度",
-    "RepoUrl": "https://github.com/DDnoTT/gal-XIVRepo",
+    "RepoUrl": "https://github.com/DDnoTT/DDnoTT",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.11.0/gal-XIV-v0.11.11.0.zip",
+    "DownloadLinkInstall": "https://github.com/DDnoTT/DDnoTT/releases/download/v0.11.11.0/gal-XIV-v0.11.11.0.zip",
     "AssemblyVersion": "0.11.11.0",
-    "DownloadLinkUpdate": "https://github.com/DDnoTT/gal-XIVRepo/releases/download/v0.11.11.0/gal-XIV-v0.11.11.0.zip",
+    "DownloadLinkUpdate": "https://github.com/DDnoTT/DDnoTT/releases/download/v0.11.11.0/gal-XIV-v0.11.11.0.zip",
     "DownloadCount": 0,
     "Changelog": "v0.11.11.0：磨砂玻璃模式下打开信封时，折页动画也使用半透明磨砂玻璃填充；新增无信封底图，避免打开时露出背后的旧信封线。"
   }

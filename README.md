@@ -1,4 +1,4 @@
-# gal-XIVRepo
+# DDnoTT
 
 **DDnoTT 的 Omni Toolbox 在线模块仓库**：好友好感度（FriendAffinityOmni）与刷新无敌（RefreshInvuln）。
 
@@ -6,14 +6,14 @@
 
 ## 订阅地址
 
-- Omni 仓库主页：<https://github.com/DDnoTT/gal-XIVRepo>
-- 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json>
+- Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
+- 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.gal-XIV.json>
 - 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
 
-1. 在 Omni 的「插件设置 → 在线模块」中加入仓库主页：`https://github.com/DDnoTT/gal-XIVRepo`，或直接填写模块清单链接：`https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json`
+1. 在 Omni 的「插件设置 → 在线模块」中加入仓库主页：`https://github.com/DDnoTT/DDnoTT`，或直接填写模块清单链接：`https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.gal-XIV.json`
 2. 刷新在线模块列表，安装需要的模块：**好友好感度**（`FriendAffinityOmni`）或 **刷新无敌**（`RefreshInvuln`）。
 3. 首次安装后模块默认关闭，请到 Omni 的「树树妙妙屋 → 在线」手动启用。
 4. 启用后可用 `/omni FriendAffinityOmni toggle` 或 `/fa` 打开 Q 版悬浮窗；在 Omni 的模块设置里也能打开悬浮窗和好友好感度设置页。
@@ -97,9 +97,9 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 链接
 
-- GitHub：<https://github.com/DDnoTT/gal-XIVRepo>
-- Omni 模块清单：<https://github.com/DDnoTT/gal-XIVRepo/blob/main/OmniToolbox.gal-XIV.json>
-- 模块文件：<https://github.com/DDnoTT/gal-XIVRepo/blob/main/Modules/FriendAffinityOmni.dll>
+- GitHub：<https://github.com/DDnoTT/DDnoTT>
+- Omni 模块清单：<https://github.com/DDnoTT/DDnoTT/blob/main/OmniToolbox.gal-XIV.json>
+- 模块文件：<https://github.com/DDnoTT/DDnoTT/blob/main/Modules/FriendAffinityOmni.dll>
 
 ## 免责声明
 
