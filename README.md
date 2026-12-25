@@ -1,6 +1,6 @@
 # DDnoTT
 
-**DDnoTT 的 Omni Toolbox 在线模块仓库**：好友好感度（FriendAffinityOmni）与刷新无敌（RefreshInvuln）。
+**DDnoTT 的 Omni Toolbox 在线模块仓库**：好友好感度（FriendAffinityOmni）、刷新无敌（RefreshInvuln）与 4 人本掉落助手（DungeonLootFarm）。
 
 > 本仓库的模块都作为 Omni 在线模块维护和更新。
 
@@ -8,13 +8,13 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.gal-XIV.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.0.0`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
 
 1. 在 Omni 的「插件设置 → 在线模块」中加入仓库主页：`https://github.com/DDnoTT/DDnoTT`，或直接填写模块清单链接：`https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.gal-XIV.json`
-2. 刷新在线模块列表，安装需要的模块：**好友好感度**（`FriendAffinityOmni`）或 **刷新无敌**（`RefreshInvuln`）。
+2. 刷新在线模块列表，安装需要的模块：**好友好感度**（`FriendAffinityOmni`）、**刷新无敌**（`RefreshInvuln`）或 **4人本掉落助手**（`DungeonLootFarm`）。
 3. 首次安装后模块默认关闭，请到 Omni 的「树树妙妙屋 → 在线」手动启用。
 4. 启用后可用 `/omni FriendAffinityOmni toggle` 或 `/fa` 打开 Q 版悬浮窗；在 Omni 的模块设置里也能打开悬浮窗和好友好感度设置页。
 
@@ -63,6 +63,27 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 仅在副本机制中需要坦克自动无敌/排序刷新时使用；未经本次重新实机验证。模块配置保存在 OmniToolbox 配置目录的 `RefreshInvuln/config.json`。
 
+## 4人本掉落助手（DungeonLootFarm）
+
+Omni 在线模块「4人本掉落助手」，版本 `1.0.0`，先覆盖 **80–100 级 4 人本**：7.0（90–100 级）13 个、6.0（80–90 级）13 个、5.0 满级（80 级）8 个，共 34 个副本、227 个宝箱、1689 种道具。
+
+- **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
+- **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
+- **目标多选与优先级**：点击图标可勾选/取消多个目标，目标列表按勾选顺序排列并可用 ↑/↓ 调整；跨副本按目标顺序自动生成刷本队列
+- **自动解限进本**：单人由插件设置「解除人数限制」并排队进入；多人时由队长客户端自动操作，其他队员等待队长入本
+- **自动流程**：进入副本后优先检测并传送到尚未打开的宝箱旁尝试开箱 → 自动 Roll 点（目标物品需求，其余贪婪）→ 根据目标是否达成或副本是否结束自动退本 → 下一轮/下一个副本
+- **直接传送**：未发现可开宝箱时，扫描并传送到附近的小怪，选择目标并触发普攻；完整战斗需要已有的循环插件（如 PromeRotation / Wrath Combo）接管
+- **自动 Roll 点 / 自动退本**：处理完 Roll 点后自动退本；若目标未达成则重新排队继续，支持每本最大挑战次数（0 = 不限）
+- **配置开关**：自动 Roll 点、自动退本、优先开箱、传送到宝箱旁、传送到小怪均可单独关闭
+- **命令**：`/dloot` 打开或关闭窗口；`/dloot start` 开始；`/dloot stop` 停止；`/dloot status` 查看状态
+
+说明与来源：
+
+- 本模块**不依赖、不联动 AutoDuty**。
+- 自动解限、传送、自动 Roll 点和退本属于强自动化功能，尚未完成实机验证；请先在低风险场景测试。
+- 宝箱坐标与掉落补充数据来自 [Critical-Impact/LuminaSupplemental](https://github.com/Critical-Impact/LuminaSupplemental)（GPL-3.0）的 DungeonChest / DungeonChestItem / DungeonBossChest / DungeonBossDrop / DungeonDrop / MobDrop / MobSpawn 数据；原始社区数据由 Tracky / FFXIVGachaSpreadsheet 收集。模块内嵌的是筛选后的 80–100 级子集。
+- 配置保存在 OmniToolbox 配置目录的 `DungeonLootFarm/config.json`。
+
 ## 命令
 
 以下命令在 Omni 模块启用后可用：
@@ -76,6 +97,8 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 | `/fa chibi new` / `/fa chibi old` | 切换新版新图悬浮窗 / 老板背景；`boss` / `classic` 也可作为老板别名 |
 | `/fa chibi reload` | 重新加载悬浮窗使用的图片资源 |
 | `/fa old` | 打开旧版 `/fa` 窗口（兼容入口） |
+| `/dloot` | 打开或关闭 4 人本掉落助手窗口 |
+| `/dloot start` / `/dloot stop` / `/dloot status` | 开始自动刷本 / 停止 / 查看状态 |
 
 ## 本地数据与 IPC
 
