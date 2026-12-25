@@ -21,15 +21,15 @@
       "InternalName": "RefreshInvuln",
       "Author": "DDnoTT",
       "RepositoryURL": "https://github.com/DDnoTT/gal-XIVRepo",
-      "Version": "1.1.8",
+      "Version": "1.1.9",
       "ApiVersion": 1,
       "MinimumOmniVersion": "1.1.8.2",
       "File": "Modules/RefreshInvuln.dll",
-      "Sha256": "FB6D1F8B650E95793E6436BA48721F09151CF04559808D8F12F98AEA35325F0E",
+      "Sha256": "4FDDC5413721CC036C637FAC9286E81F5C125F32CD26D2AC01413125EF26CEF1",
       "Localization": {
         "Source": {
           "Title": "刷新无敌",
-          "Description": "机制触发自动无敌、按攻击1-4标记顺序传送到 Boss 房外，死亡后自动返回并传回 Boss 脚下。已内置当前高难 4 人本与 80–100 级 4 人本的 129 个 Boss / 928 个触发点完整预设，每个 Boss 标有推荐触发点。"
+          "Description": "机制触发自动无敌、按攻击1-4标记顺序传送到 Boss 房外，死亡后自动返回并传回 Boss 脚下。已内置当前高难 4 人本与 70–100 级 4 人本的 129 个 Boss / 928 个触发点完整预设，每个 Boss 标有推荐触发点。"
         }
       }
     }
