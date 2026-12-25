@@ -37,15 +37,15 @@
       "InternalName": "DungeonLootFarm",
       "Author": "DDnoTT",
       "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
-      "Version": "1.0.6",
+      "Version": "1.0.7",
       "ApiVersion": 1,
       "MinimumOmniVersion": "1.1.8.2",
       "File": "Modules/DungeonLootFarm.dll",
-      "Sha256": "28056998456D29C6774C14D0BEB08FABF8B8676B0E370993A9E27C2E9E251C0B",
+      "Sha256": "8BA468A512D85D593FBF2DFE680D9442CEF391BC637566CD992F532D6BEC09F5",
       "Localization": {
         "Source": {
           "Title": "4人本掉落助手",
-          "Description": "80–100 级 4 人本掉落映射与定向刷本：图标展示掉落、已拥有状态、多个目标优先级、解限单刷/剧情辅助器/亲信战友自动排队、宝箱优先传送、直接传送小怪、无怪时试传 MobSpawn 刷新点、战斗中交由 BossModReborn 自动移动、自动 Roll 点和自动退本。"
+          "Description": "80–100 级 4 人本掉落映射与定向刷本：图标展示掉落、已拥有状态、多个目标优先级、解限单刷/剧情辅助器/亲信战友自动排队、宝箱优先传送、直接传送小怪、无怪时试传 MobSpawn 刷新点、战斗中交由 BossModReborn 自动移动、可配置的自动 Roll 点、非指定战利品自动丢弃和自动退本。"
         }
       }
     }
