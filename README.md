@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/gal-XIVRepo>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.9`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.10`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -32,7 +32,7 @@
 
 ## 刷新无敌（RefreshInvuln）
 
-Omni 在线模块「刷新无敌」，版本 `1.1.9`。专注 Boss 机制触发的自动无敌与排序传送刷新流程。
+Omni 在线模块「刷新无敌」，版本 `1.1.10`。专注 Boss 机制触发的自动无敌与排序传送刷新流程。
 
 - 坦克在选中的 Boss 读条或小机制触发时自动释放本职业无敌（骑士/战士/暗黑骑士/绝枪战士）
 - 仅本机单人测试时也会识别自己的无敌状态（不依赖小队列表包含自己）
@@ -46,6 +46,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.9`。专注 Boss 机制触发�
 - 本轮所有无敌结束后，攻击标记编号最小的坦克会立即传送；后续轮次仍按设置的等待时间推进
 - **完整触发预设**：当前高难 4 人本（异闻 / 异闻零式）+ 70–100 级 4 人本，共 **129 个 Boss / 928 个触发点**；每个 Boss 至少标有一个 **★ 推荐触发点**，中文技能名去重并按 BossMod 源顺序排列
 - 支持按分组/副本/Boss 展开，★ 推荐筛选、关键词搜索、Action ID 添加、当前读条捕获、检测延迟、轮次等待、返回延迟、聊天提示等设置
+- 提供「取消所有勾选」按钮，一键清空全部 Boss 读条、小机制和额外填写的 Action ID（不影响启用开关和其他设置）
 - 分组展开后，副本与 Boss 使用缩进的普通树节点，操作项与小机制再缩进，和大号分组标题形成层级区分
 - 设置界面使用 Omni 公共 UI（`OmniControls`、`OmniWindowChrome`、`OmniStyleScope`、Omni UI 字体和宿主主题），并可在 Omni 模块设置页直接调整；`/rinv` 独立窗口保留
 - 专注刷新无敌流程，保持模块单一职责
