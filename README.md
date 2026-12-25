@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/gal-XIVRepo>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.3`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.4`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -32,11 +32,12 @@
 
 ## 刷新无敌（RefreshInvuln）
 
-Omni 在线模块「刷新无敌」，版本 `1.1.3`。专注 Boss 机制触发的自动无敌与排序传送刷新流程。
+Omni 在线模块「刷新无敌」，版本 `1.1.4`。专注 Boss 机制触发的自动无敌与排序传送刷新流程。
 
 - 坦克在选中的 Boss 读条或小机制触发时自动释放本职业无敌（骑士/战士/暗黑骑士/绝枪战士）
 - 本轮实际释放过无敌的坦克参与刷新，按攻击1-4目标标记顺序依次进行
 - 轮到自己时直接传送到 **Boss 60m 外**（不寻路）；死亡后自动按返回并确认弹窗，复活后传回 Boss 脚下
+- 死亡后优先使用游戏实际返回动作 `Action 6`（自动回退到 `GeneralAction 8`），兼容 `Unconscious` 状态下直接调用失败的问题
 - 复活时 Boss 不在视野/对象表内时，使用跳电网前记录的 Boss 位置回传，并在 Boss 加载后按它的实时位置校正落点
 - 可按本机顺序号自动上攻击标记并在完成后去掉
 - 自动取消本机攻击标记会确认标记消失，未消失时每 500ms 重试
