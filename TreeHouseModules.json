@@ -21,11 +21,11 @@
       "InternalName": "RefreshInvuln",
       "Author": "DDnoTT",
       "RepositoryURL": "https://github.com/DDnoTT/gal-XIVRepo",
-      "Version": "1.1.1",
+      "Version": "1.1.2",
       "ApiVersion": 1,
       "MinimumOmniVersion": "1.1.8.2",
       "File": "Modules/RefreshInvuln.dll",
-      "Sha256": "EC5A6400C90BD728F9EAFA9F5CD7047C329FADABC64EA54EC2F0AADCB42A6409",
+      "Sha256": "504D6D564BDD9293CB26AD6297A84E351DF64E897F7EC6AD57A22050A9200FD3",
       "Localization": {
         "Source": {
           "Title": "刷新无敌",
