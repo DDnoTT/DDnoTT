@@ -1,6 +1,6 @@
 # gal-XIVRepo
 
-**FriendAffinityOmni** — gal-XIV 好友好感度的 **Omni Toolbox 在线模块**。
+**DDnoTT 的 Omni Toolbox 在线模块仓库**：好友好感度（FriendAffinityOmni）与刷新无敌（RefreshInvuln）。
 
 > 项目已完整迁移到 Omni 在线模块，**本模块会继续维护和更新**；不再发布独立 Dalamud 插件。  
 > 如果你还装有原版 gal-XIV 独立插件，请先停用或卸载，再启用本模块。
@@ -9,13 +9,13 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/gal-XIVRepo>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`
-- 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.2.6` / Dalamud API 15 编译
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.0.0`
+- 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
 
 1. 在 Omni 的「插件设置 → 在线模块」中加入仓库主页：`https://github.com/DDnoTT/gal-XIVRepo`，或直接填写模块清单链接：`https://raw.githubusercontent.com/DDnoTT/gal-XIVRepo/main/OmniToolbox.gal-XIV.json`
-2. 刷新在线模块列表，安装 **好友好感度**（`FriendAffinityOmni`）。
+2. 刷新在线模块列表，安装需要的模块：**好友好感度**（`FriendAffinityOmni`）或 **刷新无敌**（`RefreshInvuln`）。
 3. 首次安装后模块默认关闭，请到 Omni 的「树树妙妙屋 → 在线」手动启用。
 4. 启用后可用 `/omni FriendAffinityOmni toggle` 或 `/fa` 打开 Q 版悬浮窗；在 Omni 的模块设置里也能打开悬浮窗和好友好感度设置页。
 
@@ -30,6 +30,26 @@
 - **渡情劫**：好感度到达 519 或 998 时普通获取不会越过；在窗口里渡情劫，519 成功率 50%、998 成功率 20%，成功 +1，失败不变，不占每日上限；失败后该好友需等待 1 小时才能再次渡情劫，冷却期间界面显示剩余时间
 - **提示与反馈**：提示页按获取方式分组；获得或减少好感度时显示游戏原生横幅，可在设置中关闭
 - **设置与配置**：Q 版窗口缩放、原生好友页叠加、好感度横幅、磨砂强度/底色、左右小人切换、作者激活码等
+
+## 刷新无敌（RefreshInvuln）
+
+从 **DeathTeleport v1.47.0** 的刷新无敌功能单独重构出的 Omni 模块，版本 `1.0.0`。它不再依赖独立 DeathTeleport 插件。
+
+- 坦克在选中的 Boss 读条或小机制触发时自动释放本职业无敌（骑士/战士/暗黑骑士/绝枪战士）
+- 本轮实际释放过无敌的坦克参与刷新，按攻击1-4目标标记顺序依次进行
+- 轮到自己时直接传送到 **Boss 60m 外**（不寻路）；死亡后自动按返回并确认弹窗，复活后传回 Boss 脚下
+- 可按本机顺序号自动上攻击标记并在完成后去掉
+- 带 Boss 读条/小机制预设、搜索、Action ID 添加、当前读条捕获、检测延迟、轮次等待、返回延迟、聊天提示等设置
+- 原 DeathTeleport 的聊天死亡记录、悬浮图标、转圈、进本询问等功能没有迁移过来，保持模块单一职责
+
+### 启用与使用
+
+1. 在同一个 Omni 在线模块仓库刷新，安装 **刷新无敌**（`RefreshInvuln`），然后在「树树妙妙屋 → 在线」启用。
+2. 首次启用会从原 `DeathTeleport.json` 读取刷新无敌相关配置（不修改原文件），并保留原开关状态；如未开启，请在窗口里勾选「启用刷新无敌」。
+3. 用 `/rinv` 打开/关闭窗口；也支持 `/omni RefreshInvuln toggle`、`/rinv on`、`/rinv off`、`/rinv status`。
+4. **如果还开着原 DeathTeleport 的「刷新无敌」，请先关闭它**，避免两个插件同时执行刷新流程。
+
+仅在副本机制中需要坦克自动无敌/排序刷新时使用；重构自原插件，未经本次重新实机验证。模块配置保存在 OmniToolbox 配置目录的 `RefreshInvuln/config.json`。
 
 ## 命令
 

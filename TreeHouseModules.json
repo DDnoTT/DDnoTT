@@ -1,21 +1,37 @@
 {
-    "SchemaVersion":  1,
-    "Modules":  [
-                    {
-                        "InternalName":  "FriendAffinityOmni",
-                        "Author":  "DDnoTT",
-                        "RepositoryURL":  "https://github.com/DDnoTT/gal-XIVRepo",
-                        "Version":  "1.0.8",
-                        "ApiVersion":  1,
-                        "MinimumOmniVersion":  "1.1.8.2",
-                        "File":  "Modules/FriendAffinityOmni.dll",
-                        "Sha256":  "60F7CEC86EC4AC920EFAEB7DF67A375E7A7F46B381B76DF19D06D911E1CFA084",
-                        "Localization":  {
-                                             "Source":  {
-                                                            "Title":  "好友好感度",
-                                                            "Description":  "好友好感度 Q 版悬浮窗、原生好友页叠加、成长结算与收藏夹。"
-                                                        }
-                                         }
-                    }
-                ]
+  "SchemaVersion": 1,
+  "Modules": [
+    {
+      "InternalName": "FriendAffinityOmni",
+      "Author": "DDnoTT",
+      "RepositoryURL": "https://github.com/DDnoTT/gal-XIVRepo",
+      "Version": "1.0.8",
+      "ApiVersion": 1,
+      "MinimumOmniVersion": "1.1.8.2",
+      "File": "Modules/FriendAffinityOmni.dll",
+      "Sha256": "60F7CEC86EC4AC920EFAEB7DF67A375E7A7F46B381B76DF19D06D911E1CFA084",
+      "Localization": {
+        "Source": {
+          "Title": "好友好感度",
+          "Description": "好友好感度 Q 版悬浮窗、原生好友页叠加、成长结算与收藏夹。"
+        }
+      }
+    },
+    {
+      "InternalName": "RefreshInvuln",
+      "Author": "DDnoTT",
+      "RepositoryURL": "https://github.com/DDnoTT/gal-XIVRepo",
+      "Version": "1.0.0",
+      "ApiVersion": 1,
+      "MinimumOmniVersion": "1.1.8.2",
+      "File": "Modules/RefreshInvuln.dll",
+      "Sha256": "EEE0CB57208E8828CAB9987A16F0D567431930FB7EEA3359BBB110A22B1469F1",
+      "Localization": {
+        "Source": {
+          "Title": "刷新无敌",
+          "Description": "从 DeathTeleport 独立重构的 Omni 刷新无敌模块：Boss 读条/小机制触发自动释放坦克无敌，按攻击1-4标记顺序传送到 Boss 房外；死亡后自动确认返回并在复活后传回 Boss 脚下。首次启用会导入原 DeathTeleport 配置中的刷新无敌选项。"
+        }
+      }
+    }
+  ]
 }
