@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.17`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.18`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.17`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1886 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.18`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1886 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -111,6 +111,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.17`，覆盖 **71–100
 - **同 ID 堆叠也能自动丢弃（1.3.15）**：以前 `TryFindNewBagSlot` 只要看到该槽位进本前就是同一物品就跳过，后来获得的同 ID 垃圾会堆进旧槽位而永远不丢。现在快照记录槽位数量，当前数量比进本时多也会当作新掉落丢弃；丢弃完把该槽基线移除，之后同 ID 再进也继续丢。检测到非指定掉落时写入日志“加入自动丢弃队列”。
 - **按背包增量抓取本箱非目标物品（1.3.16）**：不再依赖 `Loot` 窗口的 `RollResult.Awarded` 来捕获（实际 roll 结算时拿不到该状态，日志从未出现“加入队列”）。`CaptureAwardedLoot` 改为每 tick 扫描背包 1–4，直接按进本数量快照做增量：槽位是新的或数量比进本时多、且物品不是任何已选目标，就加入 `_pendingDiscardItems`。流程仍是每箱 → 自动 Roll 等结果 → 自动丢弃完 → 才检查目标/开下一个箱/继续路线。
 - **自动协调 BossModReborn 移动（1.3.17）**：新增设置「脱战时自动暂停 BossModReborn 自动移动（有仇恨时放行）」，默认开启。非战斗时通过 `BossMod.Config.SetTemporary` 给 `ai.ForbidMovement` 加 `DungeonLootFarm` 的临时暂停覆盖，让 Navex 独自寻路；进入战斗且开启「战斗中交给 BossModReborn 自动移动」时 `ClearTemporary` 归还用户自己的设置并立刻 `Navex.Move.Stop`，避免两套移动争抢。脱战立即恢复暂停，停用/退本/开始下一轮时清除覆盖，不永久改 BMR 配置。只在战斗中使用 BMR 的 Automovement，非战斗不运行。
+- **战斗中继续完成等待判定（1.3.18）**：1.3.17 把进战让位提前后，`_waitingSpawnIndex` 的等待分支在战斗中被跳过，Boss 已经可选中也不会 `FinishSpawnWait`，战斗结束后要空等满 WaitSeconds（例如 Boss1 后额外多等约 30 秒）。现在进战让位时仍每 tick 用 70m/40m 范围检查可选中目标，或在超时后正常 `FinishSpawnWait`，然后才返回等待 BMR 打完；脱战后直接走向下一步，不再重新走回已打过的锚点等满计时。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
