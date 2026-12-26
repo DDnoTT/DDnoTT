@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.3`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.4`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.3`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1886 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.4`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1886 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -100,8 +100,9 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.3`，覆盖 **71–100 
 - 宝箱坐标与掉落补充数据来自 [Critical-Impact/LuminaSupplemental](https://github.com/Critical-Impact/LuminaSupplemental)（GPL-3.0）的 DungeonChest / DungeonChestItem / DungeonBossChest / DungeonBossDrop / DungeonDrop / MobDrop / MobSpawn 数据；原始社区数据由 Tracky / FFXIVGachaSpreadsheet 收集。模块内嵌的是筛选后的 71–100 级子集。
 - 遇袭集落水滩村的 Boss 与刷新点已按两次 `/dloot scan` 日志校正；参考 UTH 预设的 17 个拉怪/首领步骤，67 个锚点分为 17 波，同波共享 `order` 1–17，等待上限取 UTH 各步 Delay（1–30 秒，第二波等待点仍为 5 秒）。
 - **Boss 房外触发**：按 UTH 预设新增 4 个触发锚点（触发Boss1/2/3、触发老三小怪），放在对应 Boss/小怪波之前（`order` 7/13/15/20），最多等待 1 秒并轮询可攻击目标；水滩村共 71 个刷新锚点、21 个顺序组。
-- **Boss1 触发线**：`order 7` 改为实际触发线起点 `-11.8, 0.2, 281.1`，终点 `-12.3, 0.2, 279.4`。优先调用 Navex 的 `Nav.IsReady` / `Move.To(终点, Ground, 0.25)` 让角色实际走过去；5 秒未到达、Navex 不可用或返回 0 时 `Move.Stop` 并回退到 8 小步传送。其他 3 个触发点仍用 UTH 坐标。触发等待使用独立的 70m 检测半径，普通波次仍是 40m。
-- **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；只有走到终点后才开始 1 秒目标等待。`boss_trigger` 另带 `triggerMoveStrategy`。
+- **需要触发的 Boss 自动走进房**：清完前置波后，`order 7/13/20` 不再瞬移到触发点。Navex 依次走 ① 房外触发入口 ② 若配置了 `triggerMoveTo` 则走触发线（Boss1 的 `-11.8, 0.2, 281.1` → `-12.3, 0.2, 279.4`）③ 走进 Boss 房到达 Boss 锚点。到达 Boss 锚点后才开始 1 秒、70m 的 Boss 可选中检测，并把 Boss 组标记已尝试；普通波次仍是 40m。
+- **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
+- **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
 - **触发日志**：触发锚点的 `spawn_wait_start` / `spawn_wait_end` 带 `trigger` 字段；等待期间检测到可攻击目标后，额外写一条 `boss_trigger` 事件，包含 `triggerName`、`triggerPos`、`order`、`waitedSeconds`、`targetName`、`targetEntity`、`targetPos`。
 - 配置保存在 OmniToolbox 配置目录的 `DungeonLootFarm/config.json`。
 
