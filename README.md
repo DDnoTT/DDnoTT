@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.9`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.10`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.9`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1887 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.10`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1887 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -104,6 +104,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.9`，覆盖 **71–100 
 - **Navex 精确度**：`Move.To` 容差从 0.25 收紧到 0.05，入口/触发线的到达判定为 0.1m；中间两段到点后不调用 `Move.Stop`，直接开始下一段。Boss 房段因为锚点会被 Boss 碰撞体挡住，到达判定为 2.5m，进入该范围后等待可选中目标。
 - **全 Navex 试作（1.3.8）**：对全部 39 个副本，MobSpawn 锚点与远距离小怪都不再直接传送，而是先 `Navex.Move.To` 实际走过去；普通锚点到达判定 2.5m，触发入口/触发线仍为 0.1m。Navex 移动按距离给超时（`距离/4+3` 秒，5–120 秒）；失败或超时再回退原有传送。
 - **提前开箱传送往返（1.3.9）**：可提前打开的宝箱仍用 `TeleportNear` 直接传到宝箱旁（不走 Navex），传送前记录玩家原位与目标宝箱 EntityId；开箱后目标不再可开，就 `TeleportExact` 传送回原位，原有 `_triedSpawnAnchors` / order / 等待状态不变，继续之前的任务。
+- **水滩村 Route 重构（1.3.10 第一步）**：新增独立 `tools_setup/water_village_route.json`（22 个稳定 `stepId`，每步的 `kind`、`anchors`、`waitSeconds`、`path`、`bossStep`）。`lootdata.json` 的 676 号副本新增 `Route` 数组。控制器选下一步与整步标记已改为优先按 `Route` 的锚点集合执行，Boss 触发步骤的下一 Boss 也由 `bossStep` 决定；旧的 `Order`/`Trigger` 字段暂留作兼容兜底。smoke 校验 22 步 / 72 锚点全引用且不重复。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
