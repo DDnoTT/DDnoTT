@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.10`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.11`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.4.10`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、813 个路线锚点。
+Omni 在线模块「4人本掉落助手」，版本 `1.4.11`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、813 个路线锚点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -137,6 +137,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.4.10`，覆盖 **71–100
 - **支持等待对象出现与 KillInRange（1.4.8）**：`ConditionAction ObjectSpawned;<id>;false&ModifyIndex;-1` 的语义是“对象不存在就回跳重试”，即等待该 BaseId 对象出现。新增 `kind=waitobject`（复用 `interactId` 存对象 BaseId），无超时地等到对象出现后继续；`ConditionAction` 的锚点用动作本身坐标，零坐标时取最近一个带位置 AutoDuty 动作的坐标。`KillInRange(range)` 新增 `kind=killzone` + `killRange`：走到锚点后反复选取 `spawn.Position` 为中心 range 内最近可选中敌人交给 BMR/自动攻击，清空后才进入下一步；ModifyIndex 忽略（本路线中是 Interactable→IsReady→Wait 后回头重试，控制器交互步骤已直接等对象消失）。新增 **714 黑风海底阿尼德罗追忆馆**（14 锚点/1 waitobject 11481）、**777 黄金平原帕戈尔赞草原**（15 锚点/3 killzone 半径20,30,40/1 interact 2011495）、**826 丛林竞流生息河岸**（12 锚点/3 transition/1 waitobject 16784）。自动生成候选现为 **34 条**，仍全部待实机验证；只剩 **785 魔导神门巴别塔**（特殊 WaitFor）、**981 噩梦乐园迷途鬼区 / 834 荒野秘境仙人刺谷**（无 canonical AutoDuty 路径）三个未生成。
 - **编译 785 魔导神门巴别塔（1.4.9）**：其路线里最后的未知动作是旧式 `WaitFor['400.10, 0, -177.38;20']`。对照 AutoDuty 当前 master 的 `WaitFor` switch，只识别 `Combat/OOC/IsValid/IsOccupied/IsReady/DistanceTo/ConditionFlag/BNpcInRadius/Addon`，这个 “坐标;半径” 字符串没有匹配分支、在 AutoDuty 本身就是空操作；因此编译器现在明确忽略该旧式语法。785 编译为 **24 锚点：14 pull + 2 transition + 2 interact（2011745、2011746）+ 3 个独立 waitcombat 战斗波 + 3 boss**。自动生成候选现为 **35 条**，仍全部待实机验证；只剩两个没有 canonical AutoDuty 路径的副本：**981 噩梦乐园迷途鬼区、834 荒野秘境仙人刺谷**。
 - **自动记录自动刷本日志（1.4.10）**：用户实测时不再需要手动反复 `/dloot scan`。`LootFarmController.Start()` 成功后若尚未录制，会自动调用 `Plugin.ScanRecorder.Start()` 新建 `桌面\dloot-scan-<时间>.jsonl` 并 `_autoScanStarted=true`；`Stop()`（手动停止/队列完成/出错停止等）只在自己启动过录制时自动 `Stop()` 并 Chat/日志告知路径与条数。若用户先前已手动 `/dloot scan`，控制器不会抢占，也不会在停止时关掉手动扫描。录制内容与原有 scan 相同（对象快照、controller events、玩家移动、InCombat等）。
+- **自动清理超过 24 小时的运行日志（1.4.11）**：`LootScanRecorder.CleanupOldLogs(TimeSpan.FromHours(24))` 扫描桌面与插件配置目录下匹配 `dloot-scan-*.jsonl` 的文件，只删除 LastWriteTimeUtc 早于 cutoff 的旧文件；当前正在录制（IsRecording）的文件与其它文件不动。`DungeonLootFarm` 在插件启动后第一次更新立即执行一次，之后每 24 小时执行一次（`_nextLogCleanupUtc`），有删除时写一条插件日志。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
