@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.0`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.1`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.4.0`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1778 个路线锚点。
+Omni 在线模块「4人本掉落助手」，版本 `1.4.1`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1732 个路线锚点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -127,6 +127,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.4.0`，覆盖 **71–100 
 - **修复 Boss 前置步骤抢走 Boss 阶段导致多等 30 秒（1.3.32）**：从入口纹章传进 Boss 场后，`FindNearestHostile` 会在还没选择 `boss_sequence` 步骤时直接开打第一阶段；打完第一阶段后控制器才补选第一个 Boss 锚点，再打第二阶段，最后又选第二个锚点空等 30 秒 timeout。`dloot scan` 实证：17:20:35 选 anchor11 → 17:20:37 开打；17:20:49 杀死第二阶段后又选 anchor12 → 17:21:21 timeout → 17:21:25 才选出口 `transition`。修法：新增 `NextUntriedStepIsPristineBoss`，当路线中第一个未完成步骤是“尚未消耗任何锚点的 Boss / boss_sequence 步”时，先不自动攻击，让正常 route selection 选中该 Boss 步并标记其第一个锚点；一旦该步已有锚点尝试过，后续阶段仍允许正常攻击，避免把一个真正的多阶段 Boss 误判为已完成。这样老一从进入 Boss 场就归 `boss_sequence` 管，打完实际阶段后不再等幽灵阶段 30 秒。
 - **战斗中不再因下一路点 40m 内无怪而提前停拉（1.3.33）**：`dloot scan` 显示到达路线点 39 `(2.76, -38, -243.23)` 后，后面院子里的可选怪 `恶魔装甲` 在 `(8.53, -38, -252.28)`，离下一路线点 40 `(0.107, -34.13, -296.22)` 为 **44.9m > 40m**，于是 `TryExtendGatherPull` 的旧条件“下一路点 40m 内必须有可选中怪”拒绝接续，角色转去自动打身边这只，看起来后面的怪没有直接一起拉。现在只要 `InCombat=true` 且下一路线步仍是 `pull`，就沿有序路点继续接续拉，不再要求目标落在下一路点 40m 圆内；脱战状态仍保留 40m 可选中探测用于提前连拉。穿空气墙由 1.3.30 的停滞/超时中止兜底，Boss/纹章/过渡步仍不会自动接续。
 - **通用 AutoDuty 路线编译器与首批自动生成路线（1.4.0）**：新增 `tools_setup/build_autoduty_routes.py`。对 37 个有 canonical AutoDuty 路径的目标本按 territory 匹配 `(territory) *.json`（排除日文前缀的 tank/other 变体），只编译现有控制器语义能覆盖的动作组合：`MoveTo` → `pull`，`Boss`（同坐标连续合并）→ `boss`/`boss_sequence`，`MoveTo` 后紧跟 `WaitFor IsReady`（坐标为零）→ `transition` + 3 秒，`TreasureCoffer`/`Revival`/注释/`Rotation`/`BossMod` 忽略，最后一个动作后的尾随 `Wait` 忽略。任何 `Interactable`/`AutoMoveFor`/`Jump`/`StopForCombat`/非 IsReady 的 WaitFor/位置不为零的 WaitFor 等会让该副本**不出路线并进入报告**，不会假装支持。首批编译成功并嵌入的 5 个：651 文明古迹奇坦那神影洞（7 锚点/1 transition）、692 魔法宫殿宇宙宫（13）、794 乐园都市笑笑镇（54）、822 间歇灵泉哈姆岛（21/6 transition）、831 前哨基地先锋营（9）。这些是自动生成候选，尚**未实机验证**；676 水滩村、661 阿尼德罗学院继续保留手工验证路线。通用编译器报告写入 `tools_setup/autoduty_route_report.json`（32 个未生成的原因）；2 个无 canonical AutoDuty 路径的是 981 噩梦乐园迷途鬼区、834 荒野秘境仙人刺谷。
+- **支持带位置的 WaitFor(IsReady) 中转点（1.4.1）**：AutoDuty 的 `WaitFor(IsReady)` 若 Position 非零，本身也是“走到该点再等待加载/传送”的路线点。编译器把它单独生成 `transition` 锚点（3 秒）；固定 `Wait` 暂时不生成强制等待步骤（避免假装精确计时，纯等待路线若因此仍缺其它动作则仍会拒绝）。由此新增 **829 神圣禁地深空天坑**（12 锚点：6 pull + 3 transition + 3 boss，待实机验证）。自动生成候选共 6 个，其余 31 个仍未生成，原因见报告。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
