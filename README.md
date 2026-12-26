@@ -3,6 +3,8 @@
 **DDnoTT 的 Omni Toolbox 在线模块仓库**：好友好感度（FriendAffinityOmni）、刷新无敌（RefreshInvuln）与 4 人本掉落助手（DungeonLootFarm）。
 
 > 本仓库的模块都作为 Omni 在线模块维护和更新。
+>
+> 近期变更见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ## 订阅地址
 
