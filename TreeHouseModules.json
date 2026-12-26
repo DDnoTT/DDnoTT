@@ -37,11 +37,11 @@
       "InternalName": "DungeonLootFarm",
       "Author": "DDnoTT",
       "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
-      "Version": "1.4.29",
+      "Version": "1.4.30",
       "ApiVersion": 1,
       "MinimumOmniVersion": "1.1.8.2",
       "File": "Modules/DungeonLootFarm.dll",
-      "Sha256": "7BB7FCCC47C51973EFB1262B18ED594CA8D06516DF07E5D8E35876762ADF2448",
+      "Sha256": "11EAF977D89D3846C0E8E67AB9A01A4DCDF3425C38068D5546A6643E152DF166",
       "Localization": {
         "Source": {
           "Title": "4人本掉落助手",
