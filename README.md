@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.5`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.6`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.4.5`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1097 个路线锚点。
+Omni 在线模块「4人本掉落助手」，版本 `1.4.6`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1021 个路线锚点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -132,6 +132,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.4.5`，覆盖 **71–100 
 - **支持通用 Interactable 交互步骤（1.4.3）**：`LootRouteStep` 新增 `interactId`，编译器把 AutoDuty `Interactable` 转为 `kind=interact` 步骤（动作 Position 为零时复用上一锚点位置），`waitSeconds=10` 作为等待对象出现的上限。控制器新增 `TryProcessInteractStep`：到点后按 `BaseId == interactId` 找可交互对象、距离 >2.5m 先 `TeleportNear`，然后选中并 `InteractWithObject`；出现 `SelectYesno` 时确认，对象消失后结束本步继续路线。由此新增 **737 暗影决战诺弗兰特**（12 锚点/1 interact id 2011119）、**792 最终幻想末世终迹**（14 锚点/2 interact 2011767、2011768）、**825 魂魄工厂创生设施**（18 锚点/4 transition/1 interact 2013731）。自动生成候选现为 **17 条**，仍全部待实机验证；剩余 20 个本未生成，详见报告。
 - **接受 Interactable 后的 WaitFor(IsReady)（1.4.4）**：AutoDuty 常在 `Interactable` 后紧跟 `WaitFor(IsReady)`，等待交互触发传送/加载。1.4.3 的 `TryProcessInteractStep` 已经等对象消失，且主循环会在 `BetweenAreas`/cutscene 时提前等待，因此编译器接受这种组合（不再要求 IsReady 前一步必须是 MoveTo）。新增 **652 末日暗影亚马乌罗提**（16 锚点/3 transition/1 interact 2009984）、**746 魔术工房玛托雅工作室**（31/4 transition/6 interact：2011290、2011293、2011291、2011354、2011292、2011355）、**786 星海深幽寻因星晶镜**（7/1 transition/1 interact 2011758）。自动生成候选现为 **20 条**，其余 17 个本未生成（含 2 个无 canonical 路径），全部待实机验证。`AutoMoveFor` 仍明确拒绝：它是 `/automove` 强制前进，不能用传送或普通寻路冒充。
 - **实现 AutoMoveFor（/automove on/off）（1.4.5）**：`LootRouteStep` 新增 `autoMoveMs`；编译器把 `AutoMoveFor(ms)` 生成为 `kind=automove` 步骤，先到动作坐标，到达后通过 `UIModule.Instance()->ProcessChatBoxEntry("Utf8String.FromString("/automove on"))` 发送游戏命令，计时 `ms` 后发 `/automove off`，再继续路线。生命周期的 `Start`/`EnterDuty`/`Stop`/`BeginLeave` 都会在已启动时调用 `StopAutoMove` 发 off，避免停止后角色继续前进。新增 **649 水妖幻园多恩美格禁园**（17 锚点/1 automove 3000ms/1 interact 2009760）、**656 避暑离宫马利卡大井**（25/4 automove：2000,2000,4000,3000）、**659 伪造天界格鲁格火山**（6/2 automove：3000,1000）、**823 异界深渊月面地下溪谷**（26/4 automove：6500×3,17000）、**827 忆中金曦亚历山德里亚**（20/2 automove：8000,5000）、**844 近东秘宝阿尔扎达尔海底遗迹群**（15/2 automove：3000,9000 + 1 interact 2012779）、**869 异界孤城特罗亚宫廷**（17/3 automove：5000,7000,3000）。自动生成候选现为 **27 条**，剩余 10 个本未生成，全部待实机验证。
+- **支持 WaitFor(Combat) 与交互后的等待链（1.4.6）**：新增 `kind=waitcombat` 步骤：到达锚点后停在那里等进入战斗，一旦 `InCombat` 变真就在顶部完成等待（保留 BMR 接管），把连续 `WaitFor(Combat)` 合并成一个；它没有超时，也不会把旁边“可选中”的小怪当成完成条件。`WaitFor(IsReady)` 的前置回溯现在也能穿过 `Wait` 与 `StopForCombat`，用于“Interactable→等1秒→IsReady”的加载顺序。新增 **784 电脑梦境斯提格玛四**（27 锚点/3 transition/2 interact：2011703、2011704）、**789 末日树海万相森国**（7/1 automove 5000ms/1 waitcombat）、**896 雪山奥窟冥魂石洞**（7/2 transition/1 waitcombat）。自动生成候选现为 **30 条**，剩余 7 个本未生成（714 ConditionAction；777 KillInRange+ModifyIndex；785 特殊 WaitFor；787 Jump+IsReady；826 ConditionAction；981/834 无 canonical AutoDuty 路径）。全部待实机验证。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
