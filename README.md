@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.24`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.25`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.24`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1893 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.25`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1893 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -117,6 +117,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.24`，覆盖 **71–100
 - **创造机构阿尼德罗学院（661）路线初版（1.3.22）**：原 30 条 MobSpawn 坐标与副本真实世界坐标不一致（和副本宝箱坐标/自动路线完全对不上），已改用 AutoDuty `(841) Akadaemia Anyder` 的真实世界坐标路线：36 步、37 个锚点（AutoDuty 的 3 处 Boss，首场裂口鲨/原祖鲨合并为一个 Boss 步的两个锚点），跳过纯入口点、宝箱点与 WaitFor；普通路径点等待上限 2 秒，Boss 30 秒。路线文件 `tools_setup/akadaemia_anyder_route.json` 同时作为 661 的 spawn 覆盖。**初版基于 AutoDuty 路径，尚未实机验证，等待时间/触发点需按实测修正**。
 - **阿尼德罗学院不再每个路点停 2 秒（1.3.23）**：AutoDuty 的 MoveTo 只是连通的导航路点，不属于独立波次。跳过入口点后，把 33 个普通路线点和对应 spawn 的 `waitSeconds` 从 2 改为 0（3 个 Boss 步仍为 30 秒）；到达路点后 `_nextActionAt=+100ms` 直接发起下一段 Navex，不必等满 2 秒超时，玩家看到的就是沿 AutoDuty 路径连续寻路。遇到可攻击目标/进战仍按原有检测停下打，打完接着走向下一路点。尚未把多个锚点合成真正的一波拉 wave，需要先把分组坐标确定下来。
 - **阿尼德罗学院一波拉（1.3.24）**：新增 `kind = "pull"` 的集合拉怪步；661 从 36 个逐点步压缩为 15 步，其中 6 个 pull 波次：遭遇1–3（4 个路点）、遭遇4（7 个）、遭遇5–6（6 个）、遭遇7–8（1 个）、遭遇9–10（5 个）、遭遇11–12（4 个），依据 Gamerescape 攻略的墙/门分段与 AutoDuty 宝箱触发点划分。pull 步内的路点按顺序依次走：`PickNextUntriedSpawn` 对 pull 步取第一个未尝试锚点，选中时只标记当前路点；到达中间路点后 `TryContinueGatherPull` 直接设置下一路点并继续 Navex，期间即使已经进战也保持 BMR 暂定、不交给 BMR；到达最后路点后才清除暂停，让 BMR 接管击杀。3 个 Boss 步（30 秒等待）和墙后的纯赶路步仍保留。**该分组为依据攻略路线推断，尚未实机验证**。
+- **阿尼德罗学院按可选中怪动态一波拉（1.3.25）**：撤销 1.3.24 按攻略硬编码的 6 个墙/遭遇分组，恢复为 36 个单锚点路点（33 个 `kind=pull` + 3 个 Boss）。到达每个路点后、让 BMR 接手前，用 `FindNearestHostile(下一路点, 40m)` 检查下一路点附近是否还有**可选中、未死亡的敌对目标**：有就自动扩展到下一路点并继续 Navex（即使已在战斗，BMR 仍保持暂停），没有或下一步是 Boss 就停下让 BMR 清当前这一波。这样不需要假设墙的位置：门/墙后的怪不可选中时自然停，开放区域则可一路连续拉多波。1.3.24 的固定分组已被此动态逻辑取代。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
