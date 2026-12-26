@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.22`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.23`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.22`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1893 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.23`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1893 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -115,6 +115,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.22`，覆盖 **71–100
 - **战斗中先开箱，BMR 暂停到箱子处理完（1.3.20）**：优先开箱仍然是进战后的第一优先动作，不再因为 `inCombat` 跳过。只要存在可开的箱子或还有未完成的 `_chestReturnPosition`，即使处于战斗也保持 BMR 的 `ForbidMovement` 临时暂停：停止 Navex → `TeleportNear` 开箱 → Roll/丢弃 → 回原位；全部箱子处理完才清除暂停并让 BMR 接手战斗。若 BMR 曾把玩家带离箱子，`_chestReturnPosition` 状态下距离仍 >2.5m 会再次 `TeleportNear`，不会原地卡住。1.3.19 的“战斗中不切箱”已被此行为取代。
 - **开完箱立刻回原位，不被战斗中的 Roll/丢弃等待阻塞（1.3.21）**：1.3.20 里回原位的判断排在 `TryProcessLoot` / `TryProcessDiscards` 及“等待脱战后自动丢弃”的 `return` 之后。战斗中如果还有待确认的替换物品，会一直停在箱子旁直到丢失仇恨才回原位。现在 `TryReturnFromFinishedChest` 在 `UpdateBmrMovementControl` 后、任何 Roll/丢弃/退本判断之前执行：保存的宝箱不再可开后立刻 `TeleportExact` 回原位并清状态，随后才处理 Roll / 丢弃，BMR 也会在回原位后恢复。等待点/路线状态保持原有顺序。
 - **创造机构阿尼德罗学院（661）路线初版（1.3.22）**：原 30 条 MobSpawn 坐标与副本真实世界坐标不一致（和副本宝箱坐标/自动路线完全对不上），已改用 AutoDuty `(841) Akadaemia Anyder` 的真实世界坐标路线：36 步、37 个锚点（AutoDuty 的 3 处 Boss，首场裂口鲨/原祖鲨合并为一个 Boss 步的两个锚点），跳过纯入口点、宝箱点与 WaitFor；普通路径点等待上限 2 秒，Boss 30 秒。路线文件 `tools_setup/akadaemia_anyder_route.json` 同时作为 661 的 spawn 覆盖。**初版基于 AutoDuty 路径，尚未实机验证，等待时间/触发点需按实测修正**。
+- **阿尼德罗学院不再每个路点停 2 秒（1.3.23）**：AutoDuty 的 MoveTo 只是连通的导航路点，不属于独立波次。跳过入口点后，把 33 个普通路线点和对应 spawn 的 `waitSeconds` 从 2 改为 0（3 个 Boss 步仍为 30 秒）；到达路点后 `_nextActionAt=+100ms` 直接发起下一段 Navex，不必等满 2 秒超时，玩家看到的就是沿 AutoDuty 路径连续寻路。遇到可攻击目标/进战仍按原有检测停下打，打完接着走向下一路点。尚未把多个锚点合成真正的一波拉 wave，需要先把分组坐标确定下来。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
