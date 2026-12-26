@@ -1,10 +1,11 @@
 # DungeonLootFarm 近期更新日志
 
-> 截至 2026-12-26，最新版本 `1.4.17`。
+> 截至 2026-12-26，最新版本 `1.4.18`。
 > 标记「待实机验证」的自动生成路线尚未逐本在游戏内确认。
 
 ## 自动路线与副本
 
+- **1.4.18 — 自动生成路线战斗中停止穿怪赶路**：1.4.17 日志显示进入战斗后控制器仍把后续 AutoDuty `MoveTo` 当作 661 的 `pull` 连续拉怪路点，边打边 Navex 上楼梯、穿过多波小怪吃伤害。编译器现在把普通 AutoDuty `MoveTo` 生成为 `kind=waypoint`，不再参与 `pull` 的连续接续；到达/接敌时若已 `InCombat`，会停止 Navex 并把移动交给 BossModReborn，脱战后再继续下一个 waypoint。手写的 661/676 `pull` 路线不变。
 - **1.4.17 — 修复远端 Boss 被路旁小怪提前「达标」**：根据 649 水妖幻园多恩美格禁园实机日志，清理第二场后附近还有小怪，控制器却在 **158.2 米外**选中待走到的最终 Boss 步骤，0.25 秒后又用玩家附近的小怪判定 `targetable`，把 Boss 锚点标记已尝试，随后不再往上走。现在只有 Boss 锚点真正在玩家附近时，pristine Boss 步骤才优先于普通附近敌人；战斗中若当前 Boss 步骤距离锚点超过 `TriggerHostileSearchRadius`（70m），`ResolveWaitingSpawnDuringCombat` 不用路边小怪提前结算、也不跑 30 秒超时，脱战后继续正常 Navex 走到 Boss 锚点。手写 661/676 的近距离 Boss 流程保持原逻辑。
 - **1.4.16 — 修复特殊等待步骤被战斗/完成事件提前结束**：`interact`、`waitobject`、`killzone` 在战斗中不再被普通刷新点逻辑清掉，脱战后继续交互/等待/清场；`automove`、`jump` 遇战会立即 `StopAutoMove()` 发 `/automove off` 并结束该步，副本完成事件也先停自动前进，不再留下命令继续跑。
 - **1.4.15 — 撤回误入插件的简介文案**：恢复源码、三份在线清单的原始 Description，以及 manifest 原 Punchline 和 README 模块描述；1.4.14 的简介仅用于外部频道发布，不是插件功能。
