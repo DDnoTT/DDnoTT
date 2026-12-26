@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.28`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.29`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.28`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1894 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.29`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1894 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -121,6 +121,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.28`，覆盖 **71–100
 - **修复一波拉连续寻路没有真正出发（1.3.26）**：`TryContinueGatherPull` / `TryExtendGatherPull` 接续下一路点时把 `_triggerTravelStage` 写成了 0，而 pending 分支只为 stage 1/2/3 计算 Navex 目的地；结果连续拉时只把后续路点标成已尝试，却没有 `Move.To`，一会儿就直接跳到后续组的锚点，看起来“没成功/漏点”。现在两个 helper 都设置 `_triggerTravelStage = 1`，会真正 Navex 走向沿途每个集合点；“下一路点 40m 内存在可选中怪”才继续的动态判断不变。
 - **阿尼德罗学院 Boss1 触发纹章（1.3.27）**：清完第一波后需要踩一下走廊上的发光纹章才会传送进 Boss 场并触发裂口鲨/原祖鲨。`dloot scan` 显示纹章处 `EventObj` 在 `(-305.01, -23, 264.00)`，与 AutoDuty 最后小怪路点 `(-304.87, -23, 264.09)` 重合。新增第 12 步 `pad_boss1`（位于第一波结束与 Boss1 之间），`waitSeconds=2`：清完一波、脱战后会重新 Navex 到纹章中心站住等待，触发传送/出现后再进入 Boss 步。这样修复 1.3.26 到达过纹章但当时战斗未结束、Boss 未激活后直接去 Boss 锚点的问题。总计 37 步 / 38 锚点，其中 33 pull + 1 纹章 + 3 Boss。
 - **多 Boss 同一场战斗不急着走（1.3.28）**：老一实际是裂口鲨+原祖鲨两个 Boss 同场。AutoDuty 的两个 Boss 动作合成一个 `kind=boss_sequence` 步（两个锚点）；选中该步只标记当前 Boss 锚点，不再一次把两个都标成 tried。第一个 Boss 可选中/击杀后如果战斗结束或进入转换，下一步仍会先取同一步的第二个 Boss 锚点并等待其出现，不会去后面的清怪路线。普通 Boss 步和集合拉怪 `pull` 步逻辑不变。
+- **Boss 锁血/上天阶段保持等待（1.3.29）**：`FinishSpawnWait("targetable")` 遇到 `kind=boss` 或 `boss_sequence` 的步骤时记录实际 Boss EntityId 到 `_bossHoldEntities`。之后 Boss 变成不可选中（上天/锁血/阶段转换）时，`FindNearestHostile` 会返回 null，但 `TryHoldForBossPhase` 会检查已记录的 Boss 对象是否仍未死亡，仍存活就停在 `Boss 暂不可选中 / 锁血上天中，等待它重新可选中…`，**不会选下一条路线或去下一波**；Boss 重新可选中会继续战斗，确认死亡后才解除保持。这个检查对所有 Boss 路线步生效，不只 661 老一。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
