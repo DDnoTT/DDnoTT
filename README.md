@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.2.8`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.2.9`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.2.8`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1882 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.2.9`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1882 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -84,7 +84,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.2.8`，覆盖 **71–100 
 - **自动 Roll 点选项**：目标物品需求，其余物品可选「贪婪」或「放弃」；关闭自动 Roll 后等待手动 Roll
 - **自动丢弃非指定物品**：本次进本后 Roll 到的非目标物品会自动丢弃；只处理新获得的独立物品格，堆叠到已有物品堆中的物品不会自动丢弃（避免误丢已有道具）
 - **无怪时试传刷新点（测试）**：没有可攻击小怪、没有宝箱且副本未完成时，传送到该副本尚未尝试的 MobSpawn 刷新点。刷新点设置了 `order` 时按 order 从小到大，同 order 的多个锚点视为同一波；选中该波离玩家最近的一个锚点后，整组标记已尝试，不再逐个传送。未设置 order 的副本回退到最近距离。同一轮进入中不重复尝试已试过的点，出本重进后重置
-- **触发等待点**：部分刷新点支持 `waitSeconds`。传送到等待点后每 0.25 秒检测一次可攻击目标，怪物一出现就立即继续；到配置时间仍未出现才尝试下一个点。`/dloot scan` 会额外记录 `spawn_pick`（所选 order、距离、选择模式、剩余点数量）以及 `spawn_wait_start` / `spawn_wait_end`（等待秒数、实际等待时长和结果）
+- **触发等待点**：部分刷新点支持 `waitSeconds`。传送到等待点后每 0.25 秒检测一次可攻击目标，怪物一出现就立即继续；到配置时间仍未出现才尝试下一个点。水滩村各波的等待上限参考 UTH 预设的 Delay（1–30 秒）。`/dloot scan` 会额外记录 `spawn_pick`（所选 order、距离、选择模式、剩余点数量）以及 `spawn_wait_start` / `spawn_wait_end`（等待秒数、实际等待时长和结果）
 - **顺序优先与波次隔离**：有 `order` 的副本只把玩家 40m 内的可攻击目标当成当前波次，避免后续波虽然已经可攻击却把插件从等待点拉走；范围内没有目标时才按 order 找下一个刷新点。没有 `order` 的副本保持全局最近逻辑
 - **直接传送**：未发现可开宝箱且不在战斗中时，扫描并传送到附近的小怪，选择目标并触发普攻；完整战斗需要已有的循环插件（如 BossModReborn 自动循环 / PromeRotation / Wrath Combo）接管
 - **BossModReborn 自动移动兼容**：进入战斗后停止反复传送到小怪/Boss 脚下，也不覆盖当前有效目标，位置移动交给 BossModReborn 的 Automovement 处理；脱战后继续按 MobSpawn 刷新点推进。可在设置中关闭
@@ -98,7 +98,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.2.8`，覆盖 **71–100 
 - 本模块**不依赖、不联动 AutoDuty**。
 - 自动解限、传送、自动 Roll 点和退本属于强自动化功能，尚未完成实机验证；请先在低风险场景测试。
 - 宝箱坐标与掉落补充数据来自 [Critical-Impact/LuminaSupplemental](https://github.com/Critical-Impact/LuminaSupplemental)（GPL-3.0）的 DungeonChest / DungeonChestItem / DungeonBossChest / DungeonBossDrop / DungeonDrop / MobDrop / MobSpawn 数据；原始社区数据由 Tracky / FFXIVGachaSpreadsheet 收集。模块内嵌的是筛选后的 71–100 级子集。
-- 遇袭集落水滩村的 Boss 与刷新点已按两次 `/dloot scan` 日志校正（合并后可用的刷新锚点 67 个，其中一个为第二波触发等待点）；67 个锚点按手动扫描路线的首次接近时间合并为 16 波，同波共享 `order` 1–16，第二波等待点 order=2（与 3 个喧哗锚点同组）。
+- 遇袭集落水滩村的 Boss 与刷新点已按两次 `/dloot scan` 日志校正（合并后可用的刷新锚点 67 个，其中一个为第二波触发等待点）；参考 UTH 预设的 17 个拉怪/首领步骤，67 个锚点分为 17 波，同波共享 `order` 1–17，等待上限取 UTH 各步 Delay（1–30 秒，第二波等待点仍为 5 秒）。
 - 配置保存在 OmniToolbox 配置目录的 `DungeonLootFarm/config.json`。
 
 ## 命令
