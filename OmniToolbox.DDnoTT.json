@@ -37,15 +37,15 @@
       "InternalName": "DungeonLootFarm",
       "Author": "DDnoTT",
       "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
-      "Version": "1.4.14",
+      "Version": "1.4.15",
       "ApiVersion": 1,
       "MinimumOmniVersion": "1.1.8.2",
       "File": "Modules/DungeonLootFarm.dll",
-      "Sha256": "2D1C6D99FA76CD935894F800DBE78EAACD954380EEEBBBCD45E2D0B462C7BE77",
+      "Sha256": "DB8F61856352B5757811FC5E6DFBAA74B099BE48ED7C42497C1D9F769ECFC483",
       "Localization": {
         "Source": {
           "Title": "4人本掉落助手",
-          "Description": "71–100级4人本定向刷本：可指定要刷的物品，自动开宝箱、自动Roll点、自动丢弃未指定物品并自动退本；寻路使用 Navex，可使用 BossModReborn 接管战斗与移动。"
+          "Description": "71–100级4人本掉落图鉴与定向刷本：目标优先级、解限/组排/亲信/智能管控、宝箱与小怪传送、自动Roll点和退本。"
         }
       }
     }
