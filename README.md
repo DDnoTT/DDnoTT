@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.30`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.31`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.30`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1894 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.31`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1894 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -123,6 +123,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.30`，覆盖 **71–100
 - **多 Boss 同一场战斗不急着走（1.3.28）**：老一实际是裂口鲨+原祖鲨两个 Boss 同场。AutoDuty 的两个 Boss 动作合成一个 `kind=boss_sequence` 步（两个锚点）；选中该步只标记当前 Boss 锚点，不再一次把两个都标成 tried。第一个 Boss 可选中/击杀后如果战斗结束或进入转换，下一步仍会先取同一步的第二个 Boss 锚点并等待其出现，不会去后面的清怪路线。普通 Boss 步和集合拉怪 `pull` 步逻辑不变。
 - **Boss 锁血/上天阶段保持等待（1.3.29）**：`FinishSpawnWait("targetable")` 遇到 `kind=boss` 或 `boss_sequence` 的步骤时记录实际 Boss EntityId 到 `_bossHoldEntities`。之后 Boss 变成不可选中（上天/锁血/阶段转换）时，`FindNearestHostile` 会返回 null，但 `TryHoldForBossPhase` 会检查已记录的 Boss 对象是否仍未死亡，仍存活就停在 `Boss 暂不可选中 / 锁血上天中，等待它重新可选中…`，**不会选下一条路线或去下一波**；Boss 重新可选中会继续战斗，确认死亡后才解除保持。这个检查对所有 Boss 路线步生效，不只 661 老一。
 - **空气墙拦截（1.3.30）**：动态一波拉中，Navex 仍可能把路算成 Complete（路径穿过尚未打开的空气墙），角色实际走不过去。现在在集合拉怪移动遇到 Navex 起步失败、无进展超时或移动超时时，不再走 `FallbackFromNavexStage`（不能传送穿墙），而是 `AbortGatherMoveForBlocked`：停 Navex、把当前被墙挡住的锚点从 `_triedSpawnAnchors` 移除以便墙开后重试、清 `_gatherStepIndex`，交还 BMR 清掉当前已拉到的这一波。等脱战、空气墙打开后，路线选择会再次选中这个未尝试锚点继续拉。非集合拉怪（Boss 房等）原有的 Navex fallback 逻辑未改。
+- **Boss 后出口传送点不再被当空气墙（1.3.31）**：老一死后仍要踩发光出口纹章才能离开 Boss 场，AutoDuty 的下一路点 `ad_move_15` `(-305.03,-30.4,188.11)` 就是这个纹章；`dloot scan` 同时看到该坐标的 `EventObj`，且无任何 Boss 存活。此前它被标成 `pull`，Navex 从 Boss 场到纹章 `IsConnected=false` 后触发 1.3.30 的“空气墙等待-重试”循环，角色不动。现把 AutoDuty 中 `MoveTo` 后紧跟 `WaitFor(IsReady)` 的两处出口/升降点标成 `kind=transition, waitSeconds=3`：清完前一波后先选该点；Navex 无路时按原有非 pull fallback `TeleportExact` 到传送点并等待 3 秒触发（有路时 Navex 走到也一样等待）。分别是 13 号 `ad_move_15`（Boss1 出口）和 34 号 `ad_move_41` `(1.407,-29.236,-304.274)`（最终 Boss 前升降台）。这一步不是“可穿墙的拉怪锚点”，所以不适用 1.3.30 的绕墙重试。当前 661：31 个 pull、2 个 transition、1 个 Boss1 入口纹章、3 个 Boss 步，共 37 步 / 38 锚点。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
