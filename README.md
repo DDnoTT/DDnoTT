@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.16`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.3.17`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.3.16`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1886 个 MobSpawn 刷新点。
+Omni 在线模块「4人本掉落助手」，版本 `1.3.17`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1886 个 MobSpawn 刷新点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -76,7 +76,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.16`，覆盖 **71–100
 - **亲信 / 剧情辅助器**：自动打开 Dawn Story 界面并登记当前副本；副本必须已解锁对应剧情辅助器
 - **亲信战友**：自动打开 Dawn 界面，尝试自动选择3名等级足够的亲信队员并登记；如果自动选人失败，可以在亲信界面手动选好3人后让插件继续登记
 - **解限单刷**：单人由插件设置「解除人数限制」并排队进入；多人时由队长客户端自动操作，其他队员等待队长入本
-- **组排进入**：普通 Duty Finder，不解除人数限制。勾选目标包含91–100级7.0副本时需要4人小队；不是4人时插件显示红字并禁止开始
+- **组排进入**：普通 Duty Finder，不解除人数限制。无论是哪个等级段，队伍不足4人（不是4人小队）时插件显示红字并禁止开始；排队过程中人数降到不足4人也会立即停止
 - **智能管控**：单人时，91–100级目标自动使用亲信 / 剧情辅助器，其余目标使用解限单刷；4人小队时不再跳过91–100级目标，改为组排进入；其他多人队伍（非4人）仍跳过91–100级目标，继续执行后续其他目标；若全部目标都被跳过则显示红字
 - **队伍变更**：未在排队时会立即按当前队伍重新计算队列；正在排队时若队伍人数变化会提示先取消当前排队，取消后自动重新计算
 - **不可解限提示**：91–100级7.0副本在「解限单刷」模式下会被禁止开始，并提示改用组排进入或智能管控
@@ -110,6 +110,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.3.16`，覆盖 **71–100
 - **开箱→Roll→丢弃→目标检查顺序（1.3.14）**：`UpdateInDuty` 每次先 `CaptureAwardedLoot → TryProcessLoot`（自动 Need/Greed 并等 Roll 结果）→`TryProcessDiscards`（自动丢弃）→`AreCurrentTargetsOwned`（当前副本全部已选目标都在背包才退本）→`TryHandlePriorityChest` → 等待/Navex 状态。修复1.3.13中开完箱先走/先开下一个箱而导致 Roll 和自动丢弃被拖住的问题；每个箱子开完立即处理 Roll 与丢弃，再决定继续开箱、继续路线或退本。
 - **同 ID 堆叠也能自动丢弃（1.3.15）**：以前 `TryFindNewBagSlot` 只要看到该槽位进本前就是同一物品就跳过，后来获得的同 ID 垃圾会堆进旧槽位而永远不丢。现在快照记录槽位数量，当前数量比进本时多也会当作新掉落丢弃；丢弃完把该槽基线移除，之后同 ID 再进也继续丢。检测到非指定掉落时写入日志“加入自动丢弃队列”。
 - **按背包增量抓取本箱非目标物品（1.3.16）**：不再依赖 `Loot` 窗口的 `RollResult.Awarded` 来捕获（实际 roll 结算时拿不到该状态，日志从未出现“加入队列”）。`CaptureAwardedLoot` 改为每 tick 扫描背包 1–4，直接按进本数量快照做增量：槽位是新的或数量比进本时多、且物品不是任何已选目标，就加入 `_pendingDiscardItems`。流程仍是每箱 → 自动 Roll 等结果 → 自动丢弃完 → 才检查目标/开下一个箱/继续路线。
+- **自动协调 BossModReborn 移动（1.3.17）**：新增设置「脱战时自动暂停 BossModReborn 自动移动（有仇恨时放行）」，默认开启。非战斗时通过 `BossMod.Config.SetTemporary` 给 `ai.ForbidMovement` 加 `DungeonLootFarm` 的临时暂停覆盖，让 Navex 独自寻路；进入战斗且开启「战斗中交给 BossModReborn 自动移动」时 `ClearTemporary` 归还用户自己的设置并立刻 `Navex.Move.Stop`，避免两套移动争抢。脱战立即恢复暂停，停用/退本/开始下一轮时清除覆盖，不永久改 BMR 配置。只在战斗中使用 BMR 的 Automovement，非战斗不运行。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
