@@ -37,15 +37,15 @@
       "InternalName": "DungeonLootFarm",
       "Author": "DDnoTT",
       "RepositoryURL": "https://github.com/DDnoTT/DDnoTT",
-      "Version": "1.1.6",
+      "Version": "1.2.0",
       "ApiVersion": 1,
       "MinimumOmniVersion": "1.1.8.2",
       "File": "Modules/DungeonLootFarm.dll",
-      "Sha256": "DB5693F02146EDA50EA190FCDF8DAEDA14C1C16E605F4ED70F42AA182BC66DB5",
+      "Sha256": "7B3F6B768BE29E48677EC81091FFBB25679595515650AE9C5351F904C058F94B",
       "Localization": {
         "Source": {
           "Title": "4人本掉落助手",
-          "Description": "80–100级4人本掉落图鉴与定向刷本：目标优先级、解限/组排/亲信/智能管控、宝箱与小怪传送、自动Roll点和退本。"
+          "Description": "71–100级4人本掉落图鉴与定向刷本：目标优先级、解限/组排/亲信/智能管控、宝箱与小怪传送、自动Roll点和退本。"
         }
       }
     }
