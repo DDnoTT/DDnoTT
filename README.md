@@ -8,7 +8,7 @@
 
 - Omni 仓库主页：<https://github.com/DDnoTT/DDnoTT>
 - 模块清单 JSON：<https://raw.githubusercontent.com/DDnoTT/DDnoTT/main/OmniToolbox.DDnoTT.json>
-- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.3`
+- 当前模块：**好友好感度**（`FriendAffinityOmni`）`1.0.8`；**刷新无敌**（`RefreshInvuln`）`1.1.11`；**4人本掉落助手**（`DungeonLootFarm`）`1.4.4`
 - 清单最低 Omni 版本：`1.1.8.2`；本次使用 Omni `1.2.3.1` / Dalamud API 15 编译
 
 ## 安装
@@ -65,7 +65,7 @@ Omni 在线模块「刷新无敌」，版本 `1.1.11`。专注 Boss 机制触发
 
 ## 4人本掉落助手（DungeonLootFarm）
 
-Omni 在线模块「4人本掉落助手」，版本 `1.4.3`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1435 个路线锚点。
+Omni 在线模块「4人本掉落助手」，版本 `1.4.4`，覆盖 **71–100 级 4 人本**：7.0（91–100 级）13 个、6.0（81–90 级）13 个、5.0（71–80 级）13 个，共 39 个副本、262 个宝箱、2076 种道具、1326 个路线锚点。
 
 - **掉落映射与图标**：按版本分组 → 副本 → 宝箱/补充来源 → 道具图标逐级展开；图标、名称取自游戏 Item 表（`Icon` / 名称），不内嵌大图
 - **拥有状态**：已拥有（背包/装备/兵装库）图标亮色，未拥有灰暗；已拥有的目标在开始时会跳过
@@ -130,6 +130,7 @@ Omni 在线模块「4人本掉落助手」，版本 `1.4.3`，覆盖 **71–100 
 - **支持带位置的 WaitFor(IsReady) 中转点（1.4.1）**：AutoDuty 的 `WaitFor(IsReady)` 若 Position 非零，本身也是“走到该点再等待加载/传送”的路线点。编译器把它单独生成 `transition` 锚点（3 秒）；固定 `Wait` 暂时不生成强制等待步骤（避免假装精确计时，纯等待路线若因此仍缺其它动作则仍会拒绝）。由此新增 **829 神圣禁地深空天坑**（12 锚点：6 pull + 3 transition + 3 boss，待实机验证）。自动生成候选共 6 个，其余 31 个仍未生成，原因见报告。
 - **`StopForCombat` 启发式忽略，新增 8 条候选路线（1.4.2）**：AutoDuty 把 `StopForCombat false` 当“战斗中继续走”，`true` 当“战斗停下”，但它的默认与控制器自己的 `pull`/非 `pull` 规则并不一一对应。编译器现在**不把 `StopForCombat` 单独做步骤**，而是完全沿用本插件已验证的决策：`pull` 步在战斗中继续接续、遇到非 `pull`（Boss/transition）就交给 BMR，空气墙/停滞另有 1.3.30 兜底；固定 `Wait` 也继续忽略（迟到或漏掉的时间不保证）。因此纳入更多**待实机验证**的候选：655 异界遗构希尔科斯孪晶塔（30 锚点/8 transition）、783 异形楼阁佐特塔（19/2）、824 通天绝壁沃刻佐莫山（15/5）、1008 废弃据点玉韦亚瓦塔实验站（27/1）、1011 军工要地克吕提俄斯魔导工厂（17/4）、1027 王城古迹永护塔底（24/2）、1028 永久幽界中央终端（21/3）、1064 遗忘行路雾之迹（7/1）。总计自动生成 14 条，仍未实机验证；剩余 23 个本因 `Interactable`/`AutoMoveFor`/`Jump`/`WaitFor Combat`/`ConditionAction` 等未生成（含 2 个无 AutoDuty 路径：981、834），详见 `tools_setup/autoduty_route_report.json`。
 - **支持通用 Interactable 交互步骤（1.4.3）**：`LootRouteStep` 新增 `interactId`，编译器把 AutoDuty `Interactable` 转为 `kind=interact` 步骤（动作 Position 为零时复用上一锚点位置），`waitSeconds=10` 作为等待对象出现的上限。控制器新增 `TryProcessInteractStep`：到点后按 `BaseId == interactId` 找可交互对象、距离 >2.5m 先 `TeleportNear`，然后选中并 `InteractWithObject`；出现 `SelectYesno` 时确认，对象消失后结束本步继续路线。由此新增 **737 暗影决战诺弗兰特**（12 锚点/1 interact id 2011119）、**792 最终幻想末世终迹**（14 锚点/2 interact 2011767、2011768）、**825 魂魄工厂创生设施**（18 锚点/4 transition/1 interact 2013731）。自动生成候选现为 **17 条**，仍全部待实机验证；剩余 20 个本未生成，详见报告。
+- **接受 Interactable 后的 WaitFor(IsReady)（1.4.4）**：AutoDuty 常在 `Interactable` 后紧跟 `WaitFor(IsReady)`，等待交互触发传送/加载。1.4.3 的 `TryProcessInteractStep` 已经等对象消失，且主循环会在 `BetweenAreas`/cutscene 时提前等待，因此编译器接受这种组合（不再要求 IsReady 前一步必须是 MoveTo）。新增 **652 末日暗影亚马乌罗提**（16 锚点/3 transition/1 interact 2009984）、**746 魔术工房玛托雅工作室**（31/4 transition/6 interact：2011290、2011293、2011291、2011354、2011292、2011355）、**786 星海深幽寻因星晶镜**（7/1 transition/1 interact 2011758）。自动生成候选现为 **20 条**，其余 17 个本未生成（含 2 个无 canonical 路径），全部待实机验证。`AutoMoveFor` 仍明确拒绝：它是 `/automove` 强制前进，不能用传送或普通寻路冒充。
 - **Navex 无路快速回退（1.3.9）**：调用 `Move.To` 前先用 `Navex.Query.Ground.IsConnected` 检查起终点是否连通，不连通直接走传送回退；若已经返回 plan 但实际没有路径（Navex 日志 `Status=Partial`），移动中 3 秒内玩家位移不足 0.5m 就记 `outcome=stalled` 并立即回退，不再等 40–120 秒超时。修复 Boss1 后去 `-93,103` 时 Navex 无路径、空等约 40 秒的问题。
 - **Navex 容错**：每段 5 秒超时、`Navex.Nav.IsReady` 未就绪、`Move.To` 返回 0 或 IPC 失败时 `Move.Stop`；触发入口/触发线回退到原来的小步传送，Boss 房段失败则原地等待可选中并回退到普通顺序传送。`触发老三小怪`（不是立即接 Boss）仍保持原传送等待逻辑。
 - **Navex 触发日志**：`boss_trigger_move_start` / `boss_trigger_move` 记录 `strategy`（`navex` 或 `teleport_steps`）、`phase`（`trigger_entry` / `trigger_line_end` / `boss_room`）、`toPos`、`outcome`、`planId`、`elapsedSeconds`、`navexError` 等；`boss_trigger` 另带 `triggerMoveStrategy`。
