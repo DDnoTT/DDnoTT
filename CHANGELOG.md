@@ -1,10 +1,11 @@
 # DungeonLootFarm 近期更新日志
 
-> 截至 2026-12-27，最新版本 `1.4.37`。
+> 截至 2026-12-27，最新版本 `1.4.38`。
 > 标记「待实机验证」的自动生成路线尚未逐本在游戏内确认。
 
 ## 自动路线与副本
 
+- **1.4.38 — 路线试走新增独立开关“执行捡钥匙/开关交互”**：编辑器路线试走区新增复选开关 `试走时执行捡钥匙 / 开关交互（interact / waitobject）`，默认**关闭**（只走锚点）。打开后：`interact` 锚点到达时复用自动流程的 `TryProcessInteractStep`（找 `InteractId` 对象、必要时靠近/传送、设目标、调用 InteractWithObject、自动确认 SelectYesno，按步骤 WaitSeconds 超时）；`waitobject` 锚点到达时等待对应对象出现再继续。开关状态保存到 `config.json` 的 `RouteTestExecuteInteractions`，开始试走时固定读取；其它移动/停止锚点/区域切换行为不变。仍不执行开箱、自动进退本、Boss 逻辑。
 - **1.4.37 — 路线试走现在会执行区域切换锚点**：1.4.35 的试走把所有锚点都当成 Navex 目标，`automove` 不执行 `/automove`、自定义 `teleport` 不传送，无法真正跨区域。`StartNextWalkTestLeg` 现在按步骤类型执行：`automove` → 发送 `/automove on`，按 `step.AutoMoveMs` 计时，到点发送 `/automove off` 后继续下一锚点；`teleport` → `TeleportExact` 到传送点，等待 350ms 后继续；其它锚点仍用 Navex 2.5m 到达（停止锚点规则不变）。试走期间若处于 BetweenAreas/剧情加载会等待；停止试走或开始自动刷本时会补发 `/automove off`。注意：普通试走仍**不实际执行 interact/waitobject 交互**（只走到其固定锚点），也不开箱、不自动进退本。
 - **1.4.36 — 锚点类别配色与可调规则明确化**：地图编辑器中 **区域切换类**（`automove`、`transition`、`teleport`）统一改为金色，名称/坐标仍可自行调整；其中 `automove`/`teleport` 不走 Navex，不使用停止锚点规则（`transition` 走 Navex，仍可设停止锚点）。**交互类**（`interact`、`waitobject`：捡钥匙、开关、交互对象等）统一用洋红色，保持只读不可调整。地图上方新增颜色图例；选中 automove 时明确提示“区域切换锚点：可改名称和位置，不使用停止锚点规则”。原有蓝=路径、红=Boss、橙圈=停止锚点、绿=玩家不变。
 - **1.4.35 — 路线锚点编辑器增加「本地图试走」与「全部路线试走」**：在自动刷本不运行且玩家位于当前副本时，可点两个按钮开始路线试走（只走锚点，不打开宝箱/不交互/不进出本）。「本地图试走」仅按**当前选中地图层**的锚点顺序走；「全部路线试走」按整条路线（跳过已删除锚点）走。`LootFarmController.StartRouteTestWalk` 逐段 `Navex.Move.To`，到达判定为 2.5m；**到达停止锚点立即 StopNavexMove**，若 `InCombat` 则等待无仇恨（期间释放 BMR 移动暂停让 BMR 清场），无仇恨后自动继续下一段；移动途中保持 BMR 移动暂停，并支持“停止路线试走”。开始自动刷本/模块停止时自动收掉路线试走；试走期间编辑器只读。顶部显示当前进度/状态，完成后释放 BMR 暂停。
