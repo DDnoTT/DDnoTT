@@ -1,10 +1,11 @@
 # DungeonLootFarm 近期更新日志
 
-> 截至 2026-12-27，最新版本 `1.4.33`。
+> 截至 2026-12-27，最新版本 `1.4.34`。
 > 标记「待实机验证」的自动生成路线尚未逐本在游戏内确认。
 
 ## 自动路线与副本
 
+- **1.4.34 — 修复“用 Navex 试走到该锚点”在停止锚点处不停、原地反复算路**：1.4.33 的停止锚点已在自动路线生效，但编辑器里的“用 Navex 试走到该锚点”直接调用 `Navex.Move.To(tol=0.05)`，绕过了控制器的 2.5m 到达判定；1377 图中你已到停止锚点 0.2m 内，Navex 仍不停重算并连续收到 Move.To。现在 `LootFarmController.Update()` 在非自动运行状态也调用 `UpdateNavexTest()`：试走到目标 **2.5m 内立即 `StopNavexMove`**（与自动路线普通锚点相同），Navex 结束/玩家下线也会清测试状态；开始自动刷本会先停止试走。停止锚点的自动逻辑不变：到达立即停 Navex，有仇恨时交 BMR 清场，直到 InCombat 消失才恢复下一阶段寻路；无仇恨则直接进入下一段。
 - **1.4.33 — 锚点编辑器增强：停止锚点 / 删除 / 改名 / 自定义 Boss·传送点 / 多地图层 / 交互点保护**：
   - **停止锚点**：在 waypoint/pull/transition/boss/boss_sequence 锚点可勾选“停止锚点”。到达该锚点立即 `StopNavexMove`；若 `InCombat`（有仇恨），暂停自己的拉怪/移动交 BMR 清场，直到 `InCombat` 消失才重新允许下一阶段寻路；到达时无仇恨则直接继续。`IsGatheringPull` 对抵达的停止锚点返回 false，让原有战斗 gate 生效；自动编译组与手工 pull 均适用。
   - **删除选中锚点**：删除是配置层覆盖（`Deleted`），`IsActiveRouteAnchor` 会让选点、NextUntriedBoss、autoPullGroup 续拉/扩展全部跳过它；保留“恢复已删除锚点”。不改内嵌 lootdata。
