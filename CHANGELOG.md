@@ -1,10 +1,11 @@
 # DungeonLootFarm 近期更新日志
 
-> 截至 2026-12-27，最新版本 `1.4.48`。
+> 截至 2026-12-27，最新版本 `1.4.49`。
 > 标记「待实机验证」的自动生成路线尚未逐本在游戏内确认。
 
 ## 自动路线与副本
 
+- **1.4.49 — 地图编辑器新增当前坐标宏按钮**：在选中锚点的“添加新锚点”区新增三个快捷按钮：**当前坐标 Boss 锚点**（kind=boss、WaitSeconds=30、默认停止）、**当前坐标路径锚点**（waypoint、默认不停止）、**当前坐标路径锚点（停止锚点）**（waypoint、StopHere=true）。三者都取玩家当前完整 Position XYZ（不再用选中锚点的坐标/地图手点），插入到当前选中步骤之后，并自动归到玩家当前实际地图层；新锚点会被选中，方便接着改名/移动。按钮要求已选中锚点且人在当前副本内，否则禁用并提示。原有“＋路径/Boss/传送点锚点”（取选中锚点位置）保持不变。
 - **1.4.48 — 恢复用户改完的 77 级马利卡大井（656），不再被骨架迁移清空**：1.4.47 精简数据时把 656 也当作骨架并自动清空了 656 的全部编辑。1.4.48 把 **656 的原始完整 25 步/25 锚点基底**放回内置数据，其它副本继续保留 Boss/automove 骨架（676 水滩村仍完整）；基础数据变为 **166 步 / 217 锚点**。迁移自动修复：已经在 1.4.47 上加载过（`RouteDataVersion=2`）的用户，启动时从 `config.before-route-skeleton.json` 取回 656/676 的旧路线覆盖（位置4、改名8、停止7、删除7、自定义10、地图层13 等）并立即生效；从旧版直接升级到1.4.48的配置仍保留 656/676 覆盖、仅丢弃其它已删骨干副本的旧覆盖。恢复后当前656实际生效路线仍是原来的 28 步（23 原版+5自定义）与之前设置一致；Targets 和其它设置保留。自动迁移再次备份旧配置。
 - **1.4.47 — 内置路线改为手动编辑用骨架（676 水滩村完整保留）**：按用户要求清掉原本的普通路线。**676 遇袭集落水滩村** 整条路线/全部 71 个锚点保持原样（21 步，含 wave/trigger/boss）。其余 36 个有保留项的副本只留 `boss`、`boss_sequence`、`automove` 步骤及其锚点（其它 waypoint / pull / transition / interact / waitobject / jump / killzone / waitcombat 等原始步骤全部删除）；原本无路线的 981、834 变为空路线且孤儿 spawns 也清空。整个内置数据由 39 副本 687 步 / 813 锚点变为 **148 步 / 199 锚点（112 个 Boss 点）**；`routeDataVersion=2`，其它 dungeon 的 `autoCompiled` 去掉（改作手编说明）。旧编辑会因索引重排而失效：`Configuration.RouteDataVersion` 从旧值升级到2时，自动把 `config.json` 备份为 `config.before-route-skeleton.json`，清空 `RouteAnchorOverrides / RouteStopAnchors / RouteNonStopAnchors / RouteDeletedAnchors / RouteAnchorNames / RouteAnchorMapRows / CustomRouteAnchors`，保留 Targets 和其它设置；之后可在编辑器里自行补新路线。**注意其它副本原有交互/捡钥匙锚点也被删掉了（676 不受影响）**。
 - **1.4.46 — 地图编辑器导出“可直接覆盖的内置默认路线文件”**：新增 **“保存默认路线文件（全部副本）”** 按钮。把当前所有编辑（坐标、名称、停止/取消停止、删除、自定义路径/Boss/传送点锚点与步骤顺序）合并到内嵌数据的完整副本，写出 **`<Omni配置目录>\DungeonLootFarm\exports\lootdata.json`**（39 个副本全部包含）；同时写 `route-editor-config.json`（配置快照）和 `README.txt`（覆盖说明）。导出结果可直接替换 `DungeonLootFarm\Data\lootdata.json`。已删除锚点会从导出数据中真正剔除并把所有锚点索引、步骤索引和 BossStep 引用重新编号；Boss 默认停止与手动取消均保留：`stopHere` 写入正式停止锚点，`defaultNonStop` 写入取消 Boss 默认停止的锚点，`Initialize` 读取并沿用这些基线（SetStopAnchor/恢复删除也以该基线判断）。注意：烘成内置默认后要清掉旧 `config.json` 的该副本路线覆盖与 CustomRouteAnchors，否则旧覆盖/自定义会叠加（README.txt 列出字段）。
