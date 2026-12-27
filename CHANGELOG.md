@@ -1,10 +1,11 @@
 # DungeonLootFarm 近期更新日志
 
-> 截至 2026-12-27，最新版本 `1.4.40`。
+> 截至 2026-12-27，最新版本 `1.4.41`。
 > 标记「待实机验证」的自动生成路线尚未逐本在游戏内确认。
 
 ## 自动路线与副本
 
+- **1.4.41 — “本地图试走”和“单点试走”现在都会沿路线继续过图；编辑器可跟随角色切地图层**：1.4.40 的「本地图试走」只取当前地图层的锚点，因此地图1 的 5 个锚点走完 automove 后就结束（虽然已经过图）；「全部路线试走」包含下一层锚点所以会继续。现在 **「本地图试走」= 从当前地图层第一个锚点开始，按原路线一直走到最后一个锚点**（包含过图后的全部后续层）；「全部路线试走」= 从路线第一步开始。**单点“试走到该锚点（可过图）”也接入同一个试走器**：选中 automove 锚点会先 Navex 到锚点，再执行 `/automove` 真正过图；若选的是另一层锚点，会自动从当前层沿原路线（执行途中 automove/teleport）走到该点，而不是只发一条地面 Navex 路径。新增 **“跟随角色切层”** 复选框（默认开启）：角色过图进入 2/3 层时编辑器自动切换到对应地图贴图与锚点；手动从下拉框选层会关闭跟随，可再勾选恢复。另在每个试走 leg 开始前重新下发 BMR 临时移动暂停（BMR 临时暂停可能随跨层重置），避免过图后 BMR 自动移动抢走 Navex 控制。
 - **1.4.40 — 移除错误的 `Query.Ground.IsConnected` 预检查，允许 Navex 跨蓝色连接线寻路**：1.4.39 虽然已改成“先 Navex 到 automove 锚点再 /automove”，但 `TryStartNavexMove` 先用 `Navex.Query.Ground.IsConnected` 预检；这个查询只算地面网格同连通分量，**不包含 Navex 的场景链接/跨越连接线**。而 Navex 的 `Move.To` 实际走 `GroundPlanner.Plan(ground, links, ...)`，是能通过蓝色连接线完成跨区域寻路的。因此把 automove 锚点放在连接线对面时，会在调用 Navex 之前就被错误拒绝（`Navex ground route not connected`），自动刷本和其它 Navex 移动也受同样限制。现在删除这个预检查，直接 `Navex.Move.To`，让 Navex 带 links 的完整 planner 决定；仍保留 `Navex.Nav.IsReady` 检查。若 Navex 异步算路确实失败，试走会报出“未到达锚点 #N 名称/坐标就停止了”，不会误判为网格不连通。`automove` 仍是 Navex 到锚点 → /automove on → 毫秒后 off → 500ms settle → 下一锚点。
 - **1.4.39 — 修复试走跳过“走到 automove 锚点”直接执行区域切换的 bug**：1.4.37/38 的试走在处理到 `automove` 步骤时，到达**上一个锚点**就立即发送 `/automove on`，从未用 Navex 走到 automove 锚点所在的坐标。屏幕表现就是：锚点2 后 3 秒就触发 AutoMoveFor，结束后尝试下一个自定义锚点（139.9,119.9,-99.9 附近）报 `Navex ground route not connected`。现在所有 `automove` 锚点先和普通锚点一样 `Navex.Move.To` 到该位置（2.5m 到达判定），到达后才 `/automove on`，按 AutoMoveMs 到点发 off，再等待 500ms（含 BetweenAreas/加载等待）才走下一锚点。试走失败日志/界面会写明锚点索引、名称和 XYZ。`teleport` 自定义点仍直接 `TeleportExact`，不寻路；trial 交互开关功能不变。
 - **1.4.38 — 路线试走新增独立开关“执行捡钥匙/开关交互”**：编辑器路线试走区新增复选开关 `试走时执行捡钥匙 / 开关交互（interact / waitobject）`，默认**关闭**（只走锚点）。打开后：`interact` 锚点到达时复用自动流程的 `TryProcessInteractStep`（找 `InteractId` 对象、必要时靠近/传送、设目标、调用 InteractWithObject、自动确认 SelectYesno，按步骤 WaitSeconds 超时）；`waitobject` 锚点到达时等待对应对象出现再继续。开关状态保存到 `config.json` 的 `RouteTestExecuteInteractions`，开始试走时固定读取；其它移动/停止锚点/区域切换行为不变。仍不执行开箱、自动进退本、Boss 逻辑。
