@@ -1,10 +1,11 @@
 # DungeonLootFarm 近期更新日志
 
-> 截至 2026-12-27，最新版本 `1.4.30`。
+> 截至 2026-12-27，最新版本 `1.4.31`。
 > 标记「待实机验证」的自动生成路线尚未逐本在游戏内确认。
 
 ## 自动路线与副本
 
+- **1.4.31 — 有仇恨时不提前关闭 Navex，把一波拉到底交给 Navex 自己重算完成**：1.4.30 在 656 的 13:15:19 从 MoveTo#1 自动续拉 MoveTo#2（autoPullGroup 采集链）。Navex 在 13:15:23.508 刚完成第 1 次脱困重算（2 步→6 步），0.85 秒后我们的 3 秒无进展计时器就对它 `StopNavexMove()`→`AbortGatherMoveForBlocked()`→交 BMR，结果只拉了第一个点。修复：新增 `ContinueAggroWavePullWithNavex`；在**自动编译副本、`InCombat` 有仇恨、且处于自动路线接近（`IsRouteApproachActive`）或 autoPullGroup 采集（`IsGatheringPull`）**时，若 Navex 的 `Move.CurrentPlanID` 仍等于本次 plan（即 Navex 自己还没放弃），无进展/移动超时只重置 3 秒窗口并延长 15 秒超时，**不 StopNavexMove、不交 BMR**；让 Navex 自己按多次避障重算跑到 `CurrentPlanID=0`（StuckAborted/到达等），随后才走原本的撞墙停手交 BMR。普通 3 秒判定与脱战重试最多 2 次仍保留（供 Navex 无当前 plan/旧版无 IPC 的回退），手工路线不走此逻辑。
 - **1.4.30 — 修复避暑离宫马利卡大井（656）战斗中抢开远房宝箱后卡住**：02:14:57 实机日志显示，拉怪途中 `FindOpenableChest` 扫描到 105m 外下一区域的宝箱，`TryHandlePriorityChest` 立刻 `TeleportNear` 过去开箱，再 `TeleportExact` 回原位；开箱掉落的两件非指定物品触发“等待脱战后自动丢弃”，该分支在战斗中每帧提前 `return`，于是被 `IsGatheringPull()` 暂停移动的 BMR 与未重启的 Navex 一起停住约 45 秒。修复：① **战斗中不开启新的宝箱任务**（已在进行中的开箱—回传仍会完成并回到原位），战斗结束才视为优先宝箱；`holdForChest` 同样不再因远处的未开宝箱在战斗中暂停 BMR。② 待丢物品在战斗中延后处理但**不再截断移动**，仅在脱战后阻塞并把队列清完，Navex 在拉怪途中会继续沿路径走到怪群/空气墙。路线与数据不变（仍是 1.4.29 的空气墙波次逻辑、813 锚点）。
 - **1.4.29 — 按[怪物集群]→[一波怪]模型重做自动路线拉怪**：定义以空气墙为边界：进战后继续沿路线拉 2～3 个怪物集群（每个 3～5 只），撞到空气墙才停，把这一波怪全清掉，墙开后继续下一波。控制器在**自动编译路线**前往当前锚点（`waypoint`/`boss`/`boss_sequence`/`transition`，非 `autoPullGroup`）期间，`InCombat` 不再把移动交 BMR：`UpdateBmrMovementControl` 保持暂停 BMR，`Update` 的两个战斗中 gate 在 `IsRouteApproachActive()` 为真时让 Navex 继续拉、并跳过战斗中通用 Resolve 以免提前结算步骤。Navex 进度改用 best-remaining：比历史最近距离再近 0.25m 才算进展；3 秒无净进展视为空气墙。战斗中撞墙：`StopRouteApproachAtWall` 用 `wave_wall_stop` 结束当前接近步骤，停 Navex、交 BMR 清这一波、不传送；脱战后的无进展不再直接停止或传送，而是从当前位置重新算路，最多重试 2 次（每次 0.5s），三次仍无进展才带原因停止人工处理。不恢复手放检查点，651 仍是 7 步/7 锚点、总锚点 813。661/676 等手工路线因 `AutoCompiled=false` 不走新逻辑。
 - **1.4.28 — 彻底撤回 651 专项检查点，保留 1.4.21 的拉到怪逻辑**：1.4.27 的 10 个 651 检查点把 `Boss#1` 挤到后头，结果在检查点途中就把老一打死，之后控制器又选择已死的 `Boss#1` 锚点并空等 30 秒。按实机反馈移除全部 651 手放分段点，数据恢复 1.4.21 时的 651（7 步/7 锚点、总锚点 813、autoPullGroup 182 个均不含 651），控制器保持 1.4.21：普通 waypoint 战斗不丢失、脱战续走到同一锚点，不采用 1.4.22–1.4.26 的 approach active / best-remaining / 停墙扩展。**行为等同 1.4.21**（仅版本号/文档/描述更新）。
